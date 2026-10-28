@@ -1,0 +1,561 @@
+
+RESET = "\033[0m" 
+BOLD = "\033[1m" #ibang bold to wag bastos
+
+#mga kulay para masaya ang buuhay
+RED = "\033[0;31m"
+GREEN = "\033[0;32m"
+YELLOW = "\033[0;33m"
+BLUE = "\033[0;34m"
+MAGENTA = "\033[0;35m"
+CYAN = "\033[0;36m"
+WHITE = "\033[0;37m"
+BRIGHT_YELLOW = "\033[0;93m"
+
+import sys
+import time 
+import msvcrt
+
+def check_exit():
+    user_input = input("Would you like to proceed to the next level? (If yes press enter, otherwise enter q/quit): ")
+    if user_input.strip().lower() in ['q', 'quit']:
+        print(f"\n{RED}Exiting game... Goodbye!{RESET}")
+        sys.exit() 
+ 
+def banner():
+
+    print("\033[0;97m▄\033[0;37m▄\033[0;94m▄▄▄▄▄▄\033[0;34m▄▄▄▄▄▄▄\033[0;37m       ▄\033[0;94m▄▄▄▄\033[0;34m▄▄▄▄▄▄▄\033[0;37m    \033[0;97m▄\033[0;37m▄\033[0;94m▄▄▄▄▄▄▄\033[0;34m▄▄▄▄▄▄\033[0;37m       ▄\033[0;94m▄▄▄▄\033[0;34m▄▄▄▄▄▄▄\033[0;37m   \033[0m")
+    print("\033[0;94;47m▄\033[0;37m              \033[0;34m▀▄\033[0;37m   ▄\033[0;97m▀\033[0;37m            \033[0;34m▀▄\033[0;37m  \033[0;94;47m▄\033[0;37m              \033[0;34m▀▄\033[0;37m   ▄\033[0;97m▀\033[0;37m            \033[0;34m▀▄\033[0;37m \033[0m")
+    print("\033[0;94m█\033[0;37m               \033[0;34m▐▌\033[0;37m \033[0;94m▐▌\033[0;37m              \033[0;34m▐▌\033[0;37m \033[0;94m█\033[0;37m               \033[0;34m▐▌\033[0;37m \033[0;94m▐▌\033[0;37m              \033[0;34m▐▌\033[0m")
+    print("\033[0;94;44m▓\033[0;37m      \033[0;94;44m▒\033[0;94m▀▀\033[0;90;44m░\033[0;37m     \033[0;34m░█\033[0;37m \033[0;94;44m▓\033[0;37m      \033[0;34m█▀\033[0;90m▀\033[0;90;44m▒\033[0;37m     \033[0;34m░█\033[0;37m \033[0;94;44m▓\033[0;37m      \033[0;94;44m▒\033[0;94m▀▀\033[0;90;44m░\033[0;37m     \033[0;34m░█\033[0;37m \033[0;94;44m▓\033[0;37m               \033[0;34m░█\033[0m")
+    print("\033[0;94;44m▒\033[0;37m      \033[0;94;44m░\033[0;37m  \033[0;90;44m▒\033[0;37m      \033[0;34m█\033[0;37m \033[0;94;44m▒\033[0;37m      \033[0;34m█\033[0;37m  \033[0;90;44m░\033[0;37m      \033[0;34m█\033[0;37m \033[0;94;44m▒\033[0;37m      \033[0;94;44m░\033[0;37m  \033[0;90;44m▒\033[0;37m     \033[0;34m▐▌\033[0;37m \033[0;94;44m▒\033[0;37m      \033[0;34m█▀▀\033[0;90m▄\033[0;37m      \033[0;34m█\033[0m")
+    print("\033[0;94;44m░\033[0;37m      \033[0;34m█\033[0;37m  \033[0;34m█▄\033[0;37m     \033[0;34m█\033[0;37m \033[0;94;44m░\033[0;37m      \033[0;34m█\033[0;37m  \033[0;34m█▄\033[0;37m     \033[0;34m█\033[0;37m \033[0;94;44m░\033[0;37m      \033[0;34m▀▀\033[0;90m▀▀\033[0;37m    \033[0;34m▄▀\033[0;37m  \033[0;94;44m░\033[0;37m      \033[0;34m█\033[0;90m▄▄\033[0;90;44m▒\033[0;37m    \033[0;34m┼┼█\033[0m")
+    print("\033[0;34m█┼┼\033[0;37m    \033[0;34m█\033[0;37m   \033[0;90;44m░\033[0;37m    \033[0;34m┼\033[0;90;44m░\033[0;37m \033[0;34m█┼\033[0;37m     \033[0;34m█\033[0;37m   \033[0;90;44m░\033[0;37m    \033[0;34m┼\033[0;90;44m░\033[0;37m \033[0;34m█┼\033[0;37m     \033[0;34m█▀▀▀▄\033[0;37m   \033[0;34m▀▄\033[0;37m  \033[0;34m█┼\033[0;37m            \033[0;34m┼\033[0;94m┼┼\033[0;34m█\033[0m")
+    print("\033[0;34m█┼\033[0;94m┼\033[0;34m┼┼\033[0;37m \033[0;34m┼█\033[0;37m   \033[0;90;44m▒\033[0;37m  \033[0;34m┼┼\033[0;94m┼\033[0;90;44m▒\033[0;37m \033[0;34m█┼┼┼┼\033[0;37m \033[0;34m┼█\033[0;37m   \033[0;90;44m▒\033[0;34m┼\033[0;37m  \033[0;34m┼\033[0;94m┼\033[0;90;44m▒\033[0;37m \033[0;34m█┼┼\033[0;37m   \033[0;34m┼\033[0;94;44m░\033[0;37m   \033[0;34m█\033[0;37m    \033[0;34m▐▌\033[0;37m \033[0;34m█┼┼\033[0;37m   \033[0;34m┼█▀▀█┼\033[0;37m   \033[0;34m┼\033[0;94m┼\033[0;34m█\033[0m")
+    print("\033[0;34m█┼\033[0;94m┼┼┼\033[0;34m┼\033[0;94m┼\033[0;34m█\033[0;37m   \033[0;90;44m▓\033[0;34m┼┼\033[0;94m┼\033[0;37m┼\033[0;94m┼\033[0;90;44m▓\033[0;37m \033[0;34m█┼\033[0;94m┼┼┼\033[0;34m┼\033[0;94m┼\033[0;34m█\033[0;37m   \033[0;90;44m▓\033[0;94m┼\033[0;34m┼\033[0;37m \033[0;34m┼\033[0;94m┼\033[0;90;44m▓\033[0;37m \033[0;34m█┼\033[0;94m┼\033[0;34m┼┼┼\033[0;94m┼\033[0;90;44m░\033[0;37m   \033[0;90;44m░\033[0;37m   \033[0;34m┼\033[0;94m┼\033[0;90;44m░\033[0;37m \033[0;34m█┼\033[0;94m┼\033[0;34m┼┼┼\033[0;94m┼\033[0;90;44m░\033[0;37m  \033[0;34m█\033[0;94m┼\033[0;34m┼┼\033[0;37m \033[0;34m┼\033[0;94m┼\033[0;90;44m░\033[0m")
+    print("\033[0;34m█┼\033[0;94m┼\033[0;97m┼┼\033[0;94m┼\033[0;34m┼█▄\033[0;90m▄▄▀\033[0;97m┼\033[0;94m┼\033[0;37m┼\033[0;97m┼\033[0;90m▐▌\033[0;37m \033[0;34m▐▌\033[0;94m┼\033[0;97m┼┼\033[0;94m┼\033[0;34m┼█▄\033[0;90m▄▄▀\033[0;97m┼\033[0;94m┼\033[0;34m┼\033[0;94m┼\033[0;90m▐▌\033[0;37m \033[0;34m█┼\033[0;94m┼\033[0;97m┼┼\033[0;94m┼\033[0;34m┼\033[0;90;44m▒\033[0;37m   \033[0;90;44m▒\033[0;34m┼\033[0;94m┼\033[0;37m \033[0;94m┼\033[0;34m┼\033[0;90;44m▒\033[0;37m \033[0;34m█┼\033[0;94m┼\033[0;97m┼┼\033[0;94m┼\033[0;34m┼\033[0;90;44m▒\033[0;37m  \033[0;34m█\033[0;94m┼\033[0;97m┼\033[0;94m┼\033[0;34m┼\033[0;94m┼\033[0;34m┼\033[0;90;44m▒\033[0m")
+    print("\033[0;34m█┼┼\033[0;94m┼┼┼┼┼\033[0;34m┼\033[0;94m┼\033[0;34m┼┼\033[0;94m┼┼\033[0;37m┼\033[0;90m▄▀\033[0;37m   \033[0;34m▀▄\033[0;94m┼┼\033[0;34m┼┼\033[0;94m┼\033[0;34m┼\033[0;94m┼\033[0;34m┼┼\033[0;94m┼┼┼\033[0;90m▄▀\033[0;37m  \033[0;34m█┼┼\033[0;94m┼┼\033[0;34m┼┼\033[0;90;44m▓\033[0;37m   \033[0;90;44m▓\033[0;94m┼┼┼\033[0;34m┼┼\033[0;90;44m▓\033[0;37m \033[0;34m█┼┼\033[0;94m┼┼\033[0;34m┼┼\033[0;90;44m▓\033[0;37m  \033[0;34m█┼\033[0;94m┼┼┼\033[0;34m┼┼\033[0;90;44m▓\033[0m")
+    print("\033[0;34m▀▀▀▀▀▀▀▀▀▀▀▀▀\033[0;90m▀▀\033[0;37m       \033[0;34m▀▀▀▀▀▀▀▀▀▀\033[0;90m▀▀\033[0;37m    \033[0;34m▀▀\033[0;90m▀▀▀▀▀▀\033[0;37m   \033[0;90m▀▀▀▀▀▀▀\033[0;37m \033[0;34m▀▀▀▀▀▀\033[0;90m▀▀\033[0;37m  \033[0;34m▀▀▀▀▀▀\033[0;90m▀▀\033[0m")
+
+    print("┌─╴╷ ╷┌─┐╷  ┌─┐┌─┐╷┌┐╷┌─╴   ╶┬╴╷ ╷┌─╴   ╶┬┐╷┌─╴╷╶┬╴┌─┐╷        ╷ ╷┌─┐┌─┐╷  ╶┬┐")
+    print("├╴ ┌┼┘├─┘│  │ │├┬┘││└┤│╶┐    │ ├─┤├╴     ││││╶┐│ │ ├─┤│        │╷││ │├┬┘│   ││")
+    print("└─╴╵ ╵╵  └─╴└─┘╵└╴╵╵ ╵└─┘    ╵ ╵ ╵└─╴   ╶┴┘╵└─┘╵ ╵ ╵ ╵└─╴      └┴┘└─┘╵└╴└─╴╶┴┘\n")
+
+def you_lose_banner():
+    
+        time.sleep(0.1)
+        print("\033[0;37m                                               \033[0;97m▄\033[0;37m                                              \033[0m")
+        time.sleep(0.2)
+        print("\033[0;37m                                               \033[0;91m██▄\033[0;37m                                            \033[0m")
+        time.sleep(0.3)
+        print("\033[0;37m   \033[0;91m▄\033[0;31m▄\033[0;37m   \033[0;91m▄▄█\033[0;37m                                    \033[0;91m▐█\033[0;91;41m▓\033[0;91m█\033[0;37m                         \033[0;91m▄▄▄▄▄\033[0;37m             \033[0m")
+        time.sleep(0.4)
+        print("\033[0;37m \033[0;97m▄\033[0;91;41m▒▓\033[0;91m█\033[0;37m  \033[0;31m█\033[0;91;41m░▒\033[0;91m█\033[0;37m   \033[0;97m▄\033[0;91m▄\033[0;91;41m█▓\033[0;91m██\033[0;91;41m▓█\033[0;91m▄▄\033[0;37m     \033[0;97m▄\033[0;91m▄\033[0;91;41m█\033[0;37m    \033[0;91;41m█\033[0;91m▄▄\033[0;37m         \033[0;91;41m▓▓▓▒\033[0;37m       \033[0;97m▄\033[0;91m▄\033[0;91;41m█▓\033[0;91m██\033[0;91;41m▓█\033[0;91m▄▄\033[0;37m    \033[0;97m▄\033[0;91m█▀\033[0;91;41m▓\033[0;91m█▀▀▀█\033[0;37m    \033[0;97m▄\033[0;91m▄█\033[0;91;41m▓\033[0;91m██▄\033[0;37m \033[0m")
+        time.sleep(0.5)
+        print("\033[0;31m▄\033[0;91;41m░░▒\033[0;31m█\033[0;37m  \033[0;31m██\033[0;91;41m░▒\033[0;37m  \033[0;91;41m▓\033[0;33m▀\033[0;91;41m▓▓\033[0;33m▀\033[0;37m  \033[0;33m▀\033[0;91;41m▓▓\033[0;91m█\033[0;91;41m▓\033[0;37m   \033[0;91;41m▓\033[0;33m▀\033[0;91;41m▓▓\033[0;37m    \033[0;91;41m▓▓\033[0;91m█\033[0;91;41m▓\033[0;37m        \033[0;91;41m▒▒░\033[0;31m█\033[0;37m      \033[0;91;41m▓\033[0;33m▀\033[0;91;41m▓▓\033[0;33m▀\033[0;37m  \033[0;33m▀\033[0;91;41m▓▓\033[0;91m█\033[0;91;41m▓\033[0;37m   \033[0;33m▀\033[0;91;41m▓▓▒\033[0;33m▄\033[0;37m   \033[0;31m▀\033[0;37m  \033[0;33m▄\033[0;91;41m▓▓▒\033[0;91m▀\033[0;37m  \033[0;91m▀\033[0;91;41m▓▒\033[0m")
+        time.sleep(0.6)
+        print("\033[0;31m▀██\033[0;91;41m░\033[0;31m▌\033[0;37m  \033[0;31m███\033[0;91;41m░\033[0;37m \033[0;91;41m▒▒░░\033[0;37m      \033[0;91;41m░░▒▒\033[0;37m \033[0;91;41m▒▒░░\033[0;37m      \033[0;91;41m░░▒▒\033[0;37m       \033[0;91;41m░\033[0;31m███\033[0;37m     \033[0;91;41m▒▒░░\033[0;37m      \033[0;91;41m░░▒▒\033[0;37m    \033[0;33m▀\033[0;91;41m░\033[0;31m██▄\033[0;37m   \033[0;91;41m▓▒\033[0;33m▀\033[0;91;41m▒\033[0;37m   \033[0;31m▄\033[0;91;41m░\033[0;33m▀\033[0;37m \033[0m")
+        time.sleep(0.7)
+        print("\033[0;37m \033[0;31m▀███\033[0;37m \033[0;31m▄████\033[0;37m \033[0;31m▀\033[0;91;41m░░\033[0;31m█▄\033[0;37m    \033[0;31m▄█\033[0;91;41m░░\033[0;31m▀\033[0;37m \033[0;31m▀\033[0;91;41m░░\033[0;31m█▄\033[0;37m    \033[0;31m▄█\033[0;91;41m░░\033[0;31m▀\033[0;37m       \033[0;31m████\033[0;37m     \033[0;31m▀\033[0;91;41m░░\033[0;31m█▄\033[0;37m    \033[0;31m▄█\033[0;91;41m░░\033[0;31m▀\033[0;37m      \033[0;31m▀██▄\033[0;37m  \033[0;91;41m▒░\033[0;31m██\033[0;37m  \033[0;31m▀\033[0;37m   \033[0;31m▄\033[0m")
+        time.sleep(0.8)
+        print("\033[0;37m   \033[0;31m▀▀█▀████\033[0;37m   \033[0;31m▀███▄▄███▀\033[0;37m     \033[0;31m▀███▄▄███▀\033[0;37m         \033[0;31m▀█▄██▄▄▀\033[0;37m   \033[0;31m▀███▄▄███▀\033[0;37m   \033[0;31m▀▄▄▄▄███▀\033[0;37m   \033[0;31m▀███▄▄▄█▀\033[0;37m \033[0m")
+        time.sleep(0.9)
+        print("\033[0;37m    \033[0;31m▄\033[0;37m  \033[0;31m█▓▓█\033[0;37m     \033[0;31m▀▀▀▀▀▀\033[0;37m         \033[0;31m▀▀▀▀▀▀\033[0;37m             \033[0;31m▀▀▀▀\033[0;37m       \033[0;31m▀▀▀▀▀▀\033[0;37m       \033[0;31m▀▀▀▀▀\033[0;37m        \033[0;31m▀▀▀▀\033[0;37m   \033[0m")
+        time.sleep(1)
+        print("\033[0;37m  \033[0;31m▄██▌\033[0;37m \033[0;31m█▒▒█\033[0;37m                                                                                   \033[0m")
+        time.sleep(1.1)
+        print("\033[0;37m \033[0;31m▐▀▀██▄▓▓▓█\033[0;37m                                                                                   \033[0m")
+        time.sleep(1.2)
+        print("\033[0;37m     \033[0;31m▀▀▀▀▀\033[0;37m                                                                                    \033[0m")
+        time.sleep(1.3)
+        print("")
+
+def you_win_banner():
+
+    time.sleep(0.1)
+    print("\033[0;97m \033[0;93m▄▄\033[0;97m▄▄▄\033[0;94m   \033[0;97m▄\033[0;37m▄▄\033[0;90m▄▄\033[0;37m \033[0;97m    \033[0;37m▄\033[0;97m▄▄▄\033[0;37m▄▄\033[0;90m▄\033[0;37m    \033[0;97m \033[0;93m▄▄\033[0;97m▄▄▄\033[0;94m   \033[0;97m▄\033[0;37m▄▄\033[0;90m▄▄\033[0;37m      \033[0;97m \033[0;93m▄▄\033[0;97m▄▄▄\033[0;94m  \033[0;97m   \033[0;94m \033[0;97m▄\033[0;37m▄▄\033[0;90m▄▄\033[0;37m \033[0;97m \033[0;93m▄\033[0;97m▄▄\033[0;37m▄\033[0;90m▄\033[0;37m \033[0;97m \033[0;93m▄▄\033[0;34m   \033[0;94m   \033[0;97m▄\033[0;37m▄▄\033[0;90m▄▄\033[0m")
+    time.sleep(0.2)
+    print("\033[0;97m \033[0;93;47m▓▓▓░\033[0;97;44m▒\033[0;94m   \033[0;97;47m▓\033[0;94;44m▓▒░\033[0;34m▓\033[0;37m \033[0;97m  \033[0;93m▄\033[0;93;47m▓░\033[0;97;44m▒░░\033[0;90;44m░▓\033[0;94m█▓\033[0;90m▄\033[0;37m  \033[0;97m \033[0;93;47m▓▓▓░\033[0;97;44m▒\033[0;94m   \033[0;97;47m▓\033[0;94;44m▓▒░\033[0;34m▓\033[0;37m      \033[0;97m \033[0;93;47m▓▓▓░\033[0;97;44m▒\033[0;94m \033[0;97m   \033[0;94m  \033[0;97;47m▓\033[0;94;44m▓▒░\033[0;34m▓\033[0;37m \033[0;97m \033[0;93;47m▓▒\033[0;97;44m▒░\033[0;34m█\033[0;37m \033[0;97m \033[0;93;47m▓▓▓\033[0;94m▄\033[0;34m▄\033[0;94m   \033[0;97;47m▓\033[0;94;44m▓▒░\033[0;34m▓\033[0m")
+    time.sleep(0.3)
+    print("\033[0;97m \033[0;93;47m▒▓░\033[0;97;44m▒░\033[0;94m   \033[0;97;47m▒\033[0;94m█\033[0;94;44m▓▒\033[0;34m█\033[0;37m \033[0;97m \033[0;93m▄\033[0;93;47m▓░\033[0;97;44m▒░\033[0;90;44m░▓\033[0;94m████\033[0;37;44m░\033[0;34m█\033[0;37m \033[0;97m \033[0;93;47m▒▓░\033[0;97;44m▒░\033[0;94m   \033[0;97;47m▒\033[0;94m█\033[0;94;44m▓▒\033[0;34m█\033[0;37m      \033[0;97m \033[0;93;47m▒▓░\033[0;97;44m▒░\033[0;94m  \033[0;97m   \033[0;94m \033[0;97;47m▒\033[0;94m█\033[0;94;44m▓▒\033[0;34m█\033[0;37m \033[0;97m \033[0;93;47m▒\033[0;97;44m▒░\033[0;94m░\033[0;34m█\033[0;37m \033[0;97m \033[0;93;47m▒▓░\033[0;97;44m▒\033[0;94;44m░\033[0;34m▌\033[0;94m  \033[0;97;47m▒\033[0;94m█\033[0;94;44m▓▒\033[0;34m█\033[0m")
+    time.sleep(0.4)
+    print("\033[0;97m \033[0;93;47m█░\033[0;97;44m▒░\033[0;34m█\033[0;94m   \033[0;97;47m░\033[0;94m██\033[0;94;44m▓\033[0;34m█\033[0;37m \033[0;97m \033[0;93;47m█░\033[0;97;44m▒░\033[0;34m█▀▀▀\033[0;97;47m░\033[0;94m███\033[0;34m█\033[0;37m \033[0;97m \033[0;93;47m█░\033[0;97;44m▒░\033[0;34m█\033[0;94m   \033[0;97;47m░\033[0;94m██\033[0;94;44m▓\033[0;34m█\033[0;37m      \033[0;97m \033[0;93;47m█░\033[0;97;44m▒░\033[0;34m█\033[0;94m  \033[0;97m   \033[0;94m \033[0;97;47m░\033[0;94m██\033[0;94;44m▓\033[0;34m█\033[0;37m \033[0;97m \033[0;93;47m░\033[0;97;44m░\033[0;94m░▓\033[0;34m█\033[0;37m \033[0;97m \033[0;93;47m█░\033[0;97;44m▒░\033[0;94m█\033[0;94;44m▓\033[0;94m▄ \033[0;97;47m░\033[0;94m██\033[0;94;44m▓\033[0;34m█\033[0m")
+    time.sleep(0.5)
+    print("\033[0;97m \033[0;94m▐▓\033[0;97;44m░\033[0;90;44m░\033[0;94;44m▄\033[0;94;47m▄▄▄▄\033[0;94m███\033[0;34m█\033[0;37m \033[0;97m \033[0;97;47m▓\033[0;97;44m▒░\033[0;90;44m░\033[0;34m█\033[0;97m   █\033[0;94m███\033[0;34m█\033[0;37m \033[0;97m \033[0;97;47m▓\033[0;97;44m▒░\033[0;90;44m░\033[0;34m▓\033[0;97m   \033[0;94;47m▒\033[0;94m███\033[0;34m█\033[0;37m      \033[0;97m \033[0;97;47m▓\033[0;97;44m▒░\033[0;90;44m░\033[0;34m▓\033[0;97m      \033[0;94;47m░\033[0;94m███\033[0;34m█\033[0;37m \033[0;97m \033[0;97;47m▒\033[0;94m░▓█\033[0;34m█\033[0;37m \033[0;97m \033[0;97;47m▓\033[0;97;44m▒░\033[0;90;44m░\033[0;94;44m▒\033[0;94m█\033[0;94;44m▒░\033[0;94;47m▄\033[0;94m███\033[0;34m█\033[0m")
+    time.sleep(0.6)
+    print("\033[0;97m \033[0;34m ▀\033[0;94m▀▓████\033[0;94;44m█\033[0;94m███\033[0;34m█\033[0;37m \033[0;97m \033[0;97;47m░\033[0;97;44m░\033[0;90;44m░▓\033[0;34m█\033[0;97m   \033[0;94;47m░\033[0;94m███\033[0;34m█\033[0;37m \033[0;97m \033[0;97;47m░\033[0;97;44m░\033[0;90;44m░▓\033[0;34m▓\033[0;97m   \033[0;94;47m▓\033[0;94m███\033[0;34m█\033[0;37m      \033[0;97m \033[0;97;47m░\033[0;97;44m░\033[0;90;44m░▓\033[0;34m▓\033[0;97m     \033[0;34m \033[0;94;47m▓\033[0;94m███\033[0;34m█\033[0;37m \033[0;97m \033[0;97;47m▓\033[0;94m▓██\033[0;34m█\033[0;37m \033[0;97m \033[0;97;47m░\033[0;97;44m░\033[0;90;44m░▓\033[0;94;44m░\033[0;34m█\033[0;94;44m▒\033[0;94m█\033[0;94;44m█\033[0;94m███\033[0;34m█\033[0m")
+    time.sleep(0.7)
+    print("\033[0;97m     \033[0;34m▀▀▀▀\033[0;94;47m▒\033[0;94m██\033[0;94;44m▓\033[0;34m▓\033[0;37m \033[0;97m \033[0;37;44m▓\033[0;90;44m░▓\033[0;94m█\033[0;34m█\033[0;97m   \033[0;94;47m▒\033[0;94m██\033[0;94;44m▓\033[0;34m▓\033[0;37m \033[0;97m \033[0;37;44m▓\033[0;90;44m░▓\033[0;94m█\033[0;34m█\033[0;97m   \033[0;94;47m▒\033[0;94m██\033[0;94;44m▓\033[0;34m▓\033[0;37m      \033[0;97m \033[0;37;44m▓\033[0;90;44m░▓\033[0;94m█\033[0;94;44m░\033[0;97m  ▄  \033[0;34m \033[0;94;47m▒\033[0;94m██\033[0;94;44m▓\033[0;34m▓\033[0;37m \033[0;97m █\033[0;94m███\033[0;34m█\033[0;37m \033[0;97m \033[0;37;44m▓\033[0;90;44m░▓\033[0;94m█\033[0;34m█\033[0;97m \033[0;34m▐\033[0;94;44m▒▓\033[0;94m██\033[0;94;44m▓\033[0;34m▓\033[0m")
+    time.sleep(0.8)
+    print("\033[0;97m ▄▄\033[0;37m▄▄\033[0;90m▄\033[0;97m   \033[0;94;47m▓\033[0;94m█\033[0;94;44m▓▒\033[0;34m▒\033[0;37m \033[0;97m \033[0;37;44m▒\033[0;90;44m▓\033[0;94m██\033[0;34m█\033[0;37m▄\033[0;97m▄▄\033[0;94;47m▓\033[0;94m█\033[0;94;44m▓▒\033[0;34m▒\033[0;37m \033[0;97m \033[0;37;44m▒\033[0;90;44m▓\033[0;94m██\033[0;34m█\033[0;37m▄▄\033[0;90m▄\033[0;94;47m▓\033[0;94m█\033[0;94;44m▓▒\033[0;34m▒\033[0;37m      \033[0;97m \033[0;37;44m▒\033[0;90;44m▓\033[0;94m██\033[0;94;44m▒\033[0;90m▄\033[0;94;47m▄\033[0;94m▓░\033[0;90m▄\033[0;97m \033[0;94;47m▓\033[0;94m█\033[0;94;44m▓▒\033[0;34m▒\033[0;37m \033[0;97m \033[0;97;47m▓\033[0;94m██\033[0;94;44m▓\033[0;34m▓\033[0;37m \033[0;97m \033[0;37;44m▒\033[0;90;44m▓\033[0;94m██\033[0;34m█\033[0;97m  \033[0;34m▐\033[0;94;44m▒\033[0;94m█\033[0;94;44m▓▒\033[0;34m▒\033[0m")
+    time.sleep(0.9)
+    print("\033[0;97m \033[0;37;44m░\033[0;94;44m▓\033[0;94m██\033[0;34m█\033[0;37m▄▄\033[0;90m▄\033[0;94m█\033[0;94;44m▓▒░\033[0;34m░\033[0;37m \033[0;97m \033[0;37;44m░\033[0;94m████████\033[0;94;44m▓▒░\033[0;34m░\033[0;37m \033[0;97m \033[0;37;44m░\033[0;94;44m▓\033[0;94m███████\033[0;94;44m▓▒░\033[0;34m░\033[0;37m      \033[0;97m \033[0;37;44m░\033[0;94;44m▓\033[0;94m██\033[0;94;44m▓\033[0;94m▓████\033[0;94;47m▄\033[0;94m█\033[0;94;44m▓▒░\033[0;34m░\033[0;37m \033[0;97m \033[0;97;47m▒\033[0;94m█\033[0;94;44m▓▒\033[0;34m▒\033[0;37m \033[0;97m \033[0;37;44m░\033[0;94;44m▓\033[0;94m██\033[0;34m█\033[0;97m   \033[0;34m▓\033[0;94;44m▓▒░\033[0;34m░\033[0m")
+    time.sleep(1)
+    print("\033[0;97m \033[0;94;44m░▓\033[0;94m▓█████\033[0;94;44m▒░░\033[0;34m▀\033[0;37m  \033[0;97m \033[0;94m \033[0;90m▀\033[0;94m▓███\033[0;94;44m▓▓▒░░\033[0;34m▀\033[0;37m  \033[0;97m \033[0;94;44m░▓\033[0;94m▓█████\033[0;94;44m▒░░\033[0;94m░\033[0;34m░\033[0;37m      \033[0;97m \033[0;34m▀\033[0;94;44m░▓\033[0;94m▓██\033[0;94;44m▀\033[0;34m▀\033[0;94;44m▀\033[0;94m█\033[0;94;44m▒░░\033[0;94m░\033[0;34m░\033[0;37m  \033[0;97m \033[0;97;47m░\033[0;94;44m▓▒░\033[0;34m░\033[0;37m \033[0;97m \033[0;94;44m░▓\033[0;94m▓█\033[0;34m█\033[0;97m   \033[0;34m ▓\033[0;94;44m░\033[0;94m░\033[0;34m░\033[0m")
+    time.sleep(1.1)
+    print("\033[0;97m \033[0;34m▀▀▀▀▀▀▀▀▀▀\033[0;37m    \033[0;97m \033[0;94m \033[0;97m  \033[0;34m▀▀▀▀▀▀▀\033[0;37m    \033[0;97m \033[0;34m ▀▀▀▀▀▀▀▀▀▀▀\033[0;37m       \033[0;97m   \033[0;34m▀▀▀▀\033[0;94m \033[0;97m  \033[0;34m▀▀\033[0;37m      \033[0;97m \033[0;37m▀\033[0;34m▀▀▀\033[0;37m  \033[0;97m \033[0;34m▀▀▀▀▀\033[0;97m   \033[0;34m  ▀▀\033[0;37m \033[0m")
+    time.sleep(1.2)
+    print("")
+
+def menu():
+
+    print("----------------------------------------------------------------------------------")
+    print("\t=== Menu ===")
+    print("----------------------------------------------------------------------------------")
+    print("\t1. Start Game")
+    print("\t2. Instructions")
+    print("\t3. Exit")
+    print("----------------------------------------------------------------------------------\n")
+
+def game_start_banner():
+
+    print("\033[0;94m▄▄▄▄▄\033[0;37m \033[0;94m▄▄▄▄\033[0;37m \033[0;94m▄▄▄▄▄▄\033[0;37m \033[0;94m▄▄▄▄\033[0;37m      \033[0;34m \033[0;94m▄▄▄\033[0;37m \033[0;94m▄▄▄▄\033[0;37m \033[0;94m▄▄▄▄\033[0;37m \033[0;94m▄▄▄▄\033[0;37m \033[0;94m▄▄▄▄\033[0m")
+    print("\033[0;94m██\033[0;34m   \033[0;37m \033[0;94m██\033[0;34m \033[0;94m█\033[0;37m \033[0;94m██\033[0;34m \033[0;94m█\033[0;34m \033[0;94m█\033[0;37m \033[0;94m██\033[0;34m \033[0;94m▀\033[0;37m      \033[0;94m██▀\033[0;34m \033[0;37m \033[0;34m \033[0;94m██\033[0;34m \033[0;37m \033[0;94m██\033[0;34m \033[0;94m█\033[0;37m \033[0;94m██\033[0;34m \033[0;94m█\033[0;37m \033[0;34m \033[0;94m██\033[0;34m \033[0m")
+    print("\033[0;94m██\033[0;34m \033[0;94m▄▄\033[0;37m \033[0;94m██▄█\033[0;37m \033[0;94m██\033[0;34m \033[0;94m█\033[0;34m \033[0;94m█\033[0;37m \033[0;94m██▀\033[0;34m \033[0;37m      \033[0;94m▀██▄\033[0;37m \033[0;34m \033[0;94m██\033[0;34m \033[0;37m \033[0;94m██▄█\033[0;37m \033[0;94m██▄▀\033[0;37m \033[0;34m \033[0;94m██\033[0;34m \033[0m")
+    print("\033[0;94;44m▐▀\033[0;34m \033[0;94m▀\033[0;94;44m▌\033[0;37m \033[0;94;44m \033[0;94m█\033[0;34m \033[0;94m█\033[0;37m \033[0;94;44m▀\033[0;94m█\033[0;34m \033[0;94m█\033[0;34m \033[0;94;44m▀\033[0;37m \033[0;94;44m \033[0;94m█\033[0;34m \033[0;94m█\033[0;37m      \033[0;34m ▄\033[0;94;44m▀▀\033[0;37m \033[0;34m \033[0;94;44m▐\033[0;94m█\033[0;34m \033[0;37m \033[0;94;44m \033[0;94m█\033[0;34m \033[0;94m█\033[0;37m \033[0;94;44m▀\033[0;94m█\033[0;34m \033[0;94m█\033[0;37m \033[0;34m \033[0;94;44m▐\033[0;94m█\033[0;34m \033[0m")
+    print("\033[0;34m▀▀▀▀▀\033[0;37m \033[0;34m▀▀ ▀\033[0;37m \033[0;34m▀▀ ▀ ▀\033[0;37m \033[0;34m▀▀▀▀\033[0;37m      \033[0;34m▀▀▀ \033[0;37m \033[0;34m ▀▀ \033[0;37m \033[0;34m▀▀ ▀\033[0;37m \033[0;34m▀▀ ▀\033[0;37m \033[0;34m ▀▀ \033[0m")
+    print("")
+
+def game_start():
+
+    print("----------------------------------------------------------------------------------")
+
+    game_start_banner()
+
+    time.sleep(.5)
+
+    name = input(f"{YELLOW}Dora:{RESET} What is your name? ").strip().capitalize()
+
+    print(f"\n{YELLOW}Dora:{RESET} Hello, {name}! Welcome to  the  game!")
+    input()
+    print(f"{YELLOW}Dora:{RESET} But before we start, let's call the Map first...")
+    input()
+    print(f"{YELLOW}Dora:{RESET} He will help us find the way out of the digital world.")
+    input()
+    call_map = input(f"{YELLOW}Dora:{RESET} Say 'Map': ").strip().lower()
+
+    if call_map != "map":
+            while True:
+                    call_map = input(f"{YELLOW}Dora:{RESET} Say 'Map': ").strip().lower()
+                    if call_map == "map":
+                        break
+
+    print(f"\n{CYAN}Map:{RESET} Hello, {name}! I'm the Map. Here is  the way out of the digital world.\n")
+
+    print(f"\t 1. The Binary Forest")
+    print(f"\t 2. The FYP River")
+    print(f"\t 3. The RAM Desert")
+    print(f"\t 4. The Screen Portal\n")
+
+    print(f"{CYAN}Map:{RESET} Each of these places has its own challenge, Dora is counting on you!")
+    input()
+
+
+
+    #level  1: the binary forest
+
+
+    print(f"{YELLOW}Dora:{RESET} We are about to enter the Binary Forest...")
+    input()
+    print(f"{CYAN}Map:{RESET} The Binary Forest is a place where everything is made up of 0s and 1s.")
+    input()
+    print(f"{GREEN}\n\tEntering the Binary Forest...{RESET}\n")
+    time.sleep(1)
+    print(f"{BRIGHT_YELLOW}Binary Monkey:{RESET} Hi Dora! Hi {name}! \n\tIn order to pass through this forest, you must feed me with my favorite binary fruit.")
+    input()
+    print(f"{CYAN}Map:{RESET} Everybody knows what is the monkey's favorite fruit...")
+    input()
+    print(f"{CYAN}Map:{RESET} But a binary monkey can only consume a binary fruit")
+    input()
+    print(f"{CYAN}Map:{RESET} Use the binary alphabet. But remember that you only have 3 chances to do it right.\n")
+    print(f"{GREEN}Press enter to see the binary alphabet{RESET}")
+    input()
+    
+    print("=" * 43)
+    time.sleep(0.001)
+    print(f"{'THE BINARY ALPHABET':^43}")
+    time.sleep(0.001)
+    print("=" * 43)
+    time.sleep(0.001)
+    print(f"| Letter |  Binary   || Letter |  Binary   |")
+    time.sleep(0.001)
+    print("-" * 43)
+    time.sleep(0.001)
+    for i in range(ord('A'), ord('Z') + 1, 2):
+        char1 = chr(i)
+        bin1 = format(i, '08b')
+        
+       
+        if i + 1 <= ord('Z'):
+            char2 = chr(i + 1)
+            bin2 = format(i + 1, '08b')
+            time.sleep(0.001)
+            print(f"|   {char1}    | {bin1}  ||   {char2}    | {bin2}  |")
+        else:
+            time.sleep(0.001)
+            print(f"|   {char1}    | {bin1}  ||          |           |")
+    time.sleep(0.001)
+    print("=" * 43)
+    
+    chances = 3
+    correct_answer = "01000010 01000001 01001110 01000001 01001110 01000001"
+
+    while chances > 0:
+        fruit = input(f"\nWhat is the fruit? ").strip()
+        
+        if fruit == correct_answer:
+            
+            break
+        else:
+            chances -= 1
+            print(f"\n{RED}You have {chances} chance(s) left{RESET}")
+            if chances == 0:
+                you_lose_banner()
+                sys.exit() 
+                
+                   
+
+    print(f"{CYAN}\nMap:{RESET} Great job! That monkey sure loves binary banana.")
+    input()
+    print(f"{YELLOW}Dora:{RESET} The monkey monkey is showing us the way!\n")
+    input()
+    print(f"{GREEN}\n\tExiting the forest...{RESET}\n")
+    time.sleep(1)
+
+    check_exit()
+
+    # Level 2: The FYP River
+
+    print(f"\n{CYAN}Map:{RESET} Your journey has come to the next level.")
+    input()
+    print(f"{CYAN}Map:{RESET} You are now on the way to the FYP river.")
+    input()
+    print(f"{CYAN}Map:{RESET} In order to cross the river, you must help Dora to defeat the Monster of Distraction.\nOtherwise, it will  drag Dora to the FYP river.\n")
+    input()
+    print(f"{GREEN}\tThe River...{RESET}\n ")
+    time.sleep(1)
+
+    print(f"{CYAN}Map:{RESET} The Monster is approaching Dora, open the backpack\n")
+    input()
+
+        
+    backpack = ["Bottle of Awareness",  "Glass of Nosiness", "Jar of Curiosity", "Potion of Focus"]
+    open_backpack = input(f"{YELLOW}Dora:{RESET} Say 'Backpack': ").strip().lower()
+        
+    if open_backpack != "backpack":
+        while True:
+            open_backpack = input(f"{YELLOW}Dora:{RESET} Say 'Backpack': ").strip().lower()
+            if open_backpack == "backpack":
+                break
+        
+
+    print(f"\n{MAGENTA}Backpack:{RESET} Hi {name}! Choose the item that you think will help the monster")
+   
+    
+
+    monster_strength = 100  
+
+    while True:
+        print(f"\nMonster Strength: {monster_strength}%")
+        print(f"\n{MAGENTA}========== Available Items =========={RESET}")
+        for i, item in enumerate(backpack, start=1):
+            print(f"{i}. {item}")
+        print(f"{MAGENTA}====================================={RESET}")
+            
+        item_num = input("\nItem NO. to use: ").strip()
+        
+       
+        if not item_num.isdigit() or not (1 <= int(item_num) <= len(backpack)):
+            print("\nInvalid choice! Choose a valid item number.")
+            continue
+            
+       
+        chosen_item = backpack.pop(int(item_num) - 1)
+        print(f"\nYou used: {chosen_item}")
+        
+        match chosen_item:
+                case "Bottle of Awareness" | "Potion of Focus":
+                    monster_strength -= 50
+                    print(f"\n{GREEN}The Monster gets weaker! (-50% Monster Strength){RESET}")
+                    
+                case "Jar of Nosiness" | "Jar of Curiosity":
+                    monster_strength += 25
+                    print(f"\n{RED}Oh no! The monster absorbed the energy! (+25% Monster Strength){RESET}")
+        
+            
+        if monster_strength <= 0:
+            break
+                
+        elif monster_strength >= 150: 
+            you_lose_banner()
+            sys.exit()
+                
+        elif len(backpack) == 0:
+            you_lose_banner()
+            sys.exit()
+                
+        else:
+            print("The fight continues, choose carefully...")
+        
+
+    print(f"{CYAN}\nMap:{RESET} Great job! You helped Dora defeat the monster.")
+    input()
+    print(f"{YELLOW}Dora:{RESET} Let go! Let's cross the bridge.")
+    input()
+    print(f"{GREEN}\n\tCrossing the Bridge...{RESET}")
+    time.sleep(1)
+
+    check_exit()
+
+    #level 3
+
+    target_presses = 200
+    total_duration = 60
+    rest_start = 25
+    rest_duration = 10
+
+    press_count = 0
+
+    print(f"\t\n\n{GREEN}The RAM Desert...{RESET}\n")
+    time.sleep(1)
+    print(f"\n{BLUE}Alladdin:{RESET} Hello Dora!, Hello {name}! You have reached the RAM desert!")
+    input()
+    print(f"{BLUE}Alladdin:{RESET} Here, everything is deleted every {RED}60{RESET} seconds.")
+    input()
+    print(f"{BLUE}Alladdin:{RESET} To Cross the RAM Desert, Dora have to run {target_presses} pixel in {total_duration} seconds.")
+    input()
+    print(f"\n{CYAN}Map:{RESET} You're in control, evrytime you press the\"ENTER\" key, Dora run over one pixel.")
+    input()
+    print(f"{CYAN}Map:{RESET} The desert is composed of {target_presses} pixels.")
+    input()
+    print(f"\n{BLUE}Alladdin:{RESET} Remember that if she failed to reach the end of the desert, she will be deleted forever")
+    input()
+    print(f"\n{GREEN}Starting in 10 seconds...{RESET}")
+    time.sleep(10)
+
+    print(f"{GREEN}\nGO!\n{RESET}")
+    print("\nTap \"Enter\"!\n")
+    start_time = time.time()
+    while True:
+        elapsed = time.time() - start_time
+
+        if press_count >= target_presses:
+            print(f"\n\n{CYAN}Map:{RESET} Dora reached the end of the desert!")
+            break
+
+        if elapsed >= total_duration:
+            print(f"\n\n{CYAN}Map:{RESET} Dora is deleted forever")
+            you_lose_banner()
+            sys.exit()
+
+        is_resting = rest_start <= elapsed < (rest_start + rest_duration)
+
+        if is_resting:
+            remaining_rest = int((rest_start + rest_duration) - elapsed)
+            print(f"\r{RED}Dora is catching her breath... Time left: {remaining_rest}s | Pixels: {press_count}/{target_presses}{RESET} ", end="", flush=True)
+            
+            
+            while msvcrt.kbhit():
+                msvcrt.getch()
+                
+            time.sleep(0.05)
+            continue 
+
+        remaining_time = int(total_duration - elapsed)
+        print(f"\rTime left: {remaining_time}s | Pixels: {press_count}/{target_presses}", end="", flush=True)
+
+        if msvcrt.kbhit():
+            key = msvcrt.getch()
+            if key in (b'\r', b'\n'): 
+                press_count += 1
+
+        time.sleep(0.01) 
+
+    check_exit()
+
+    #Level 4 (final level) pag nakarating ka dito, edi ikaw na magaling
+    
+
+    riddles = [
+        {
+            "question": "I am a mirror that reflects no face, yet I show you exactly who you are.\nI can travel across oceans in a single second through a screen,\nbut I feel warmest when we are sitting in the same room. What am I?",
+            # A list of words that will be counted as correct
+            "accepted": ["conversation", "friend", "friendship", "deep friendship", "talk", "chat"],
+            "clues": [
+                "Clue 1: It involves exchanging thoughts and words.",
+                "Clue 2: It is something you have with a close companion.",
+                "Clue 3: It begins when one person says 'Hello' and another listens."
+            ]
+        },
+        {
+            "question": "Divide me, and I grow stronger. Share me, and I cost you nothing\nbut enrich everyone who holds me. If you keep me locked away\nonly for yourself, I wither and disappear. What am I?",
+            "accepted": ["kindness", "affection", "human affection", "love", "compassion"],
+            "clues": [
+                "Clue 1: A simple smile or helping hand can express it.",
+                "Clue 2: It is a warm, caring feeling or action directed toward others.",
+                "Clue 3: It is the opposite of cruelty or selfishness."
+            ]
+        },
+        {
+            "question": "I am a fabric woven without any cloth, stitched together by late-night talks,\nshared tears, and quiet understanding. I am easily torn by neglect,\nbut when mended carefully, I become stronger than before. What am I?",
+            "accepted": ["relationship", "bond", "trust", "bond of trust", "connection"],
+            "clues": [
+                "Clue 1: It is the invisible link that connects two people together.",
+                "Clue 2: It relies heavily on loyalty and keeping promises.",
+                "Clue 3: It takes time to build, but a single lie can break it."
+            ]
+        }
+    ]
+
+
+    print(f"\n{CYAN}Map:{RESET} Congratulations! Dora have reached the final and the most import level of this journey.")
+    input()
+    print(f"\n{CYAN}Map:{RESET} All thanks to you,  {name}")
+    input()
+    print(f"\n{YELLOW}Dora:{RESET}I can see the Screen Portal")
+    input()
+    print(f"\t\n\n{GREEN}The Screen Portal...{RESET}\n\n")
+    time.sleep(1)
+    print(f"\n{MAGENTA}Sreen Portal:{RESET} Not so fast!! ")
+    input()
+    print(f"\n{MAGENTA}Sreen Portal:{RESET} In order to pass through, you have to answer 3 of my riddles.")
+    input()
+    print(f"\n{CYAN}Map:{RESET} Don't  worry, he will give you 3 chances to answer and a clue for each mistake.") 
+    input()
+    time.sleep(1.5)
+
+    for i, r in enumerate(riddles, 1):
+        print(f"\nRIDDLE {i}\n")
+        print(r["question"])
+
+        chances = 3
+        solved = False
+
+        while chances > 0:
+            guess = ""
+            # Loop until user provides non-empty input
+            while not guess:
+                guess = input("\nYour answer: ").strip().lower()
+                if not guess:
+                    print("Answer cannot be empty! Please type a response.")
+
+            if any(accepted_ans == guess or accepted_ans in guess.split() for accepted_ans in r["accepted"]):
+                print(f"\n{MAGENTA}Screen Portal:{RESET} Brilliant!\n")
+                solved = True
+                break
+            else:
+                chances -= 1
+                print(f"\n{MAGENTA}Screen Portal:{RESET} Wrong! You have {chances} chance(s) left.")
+
+                if chances > 0:
+                    clue_index = 3 - chances - 1
+                    print(f"\n{MAGENTA}Screen Portal:{RESET} {r['clues'][clue_index]}")
+
+        if not solved:
+            print(f"\n{MAGENTA}Screen Portal:{RESET} Wrong! No one is passing through.")
+            you_lose_banner()
+            sys.exit()
+    else:
+        you_win_banner()
+
+def instructions():
+    print(f"\n{BLUE} Instructions =============================================================================================={RESET}")
+    time.sleep(.1)
+    print("\n\tDora became so addicted to video games to the point that she lost her connection to her family and friends.")
+    time.sleep(.2)
+    print("\tShe is now trapped in the digital world and needs your help to find her way back home.")
+    time.sleep(.3)
+    print("\tYour task is to help Dora solve the problems ahead.")
+    time.sleep(.4)
+    print("\tThe map will show you the way and give you a clue on every challenge.")
+    time.sleep(4)
+    print(f"\n{GREEN}Press Enter to start the game.{RESET}")
+
+def outro():
+    time.sleep(3)
+    print(f"{GREEN}\n\n\tCongratulations! You helped Dora to get out of the Digital World. {RESET}\n\n")
+    time.sleep(2)
+    print(f"{GREEN}\tToday, gadgets are everywhere. {RESET}")
+    time.sleep(2)
+    print(f"{GREEN}\tEverything feels so easy to access{RESET}")
+    time.sleep(2)
+    print(f"{GREEN}\twith a click, tap and scroll. {RESET}")
+    time.sleep(2)
+    print(f"{GREEN}\tNothing seems imposible, when you are connected to the internet. {RESET}")
+    time.sleep(2)
+    print(f"{GREEN}\tBut sometimes, the best way to connect, is to disconnect.{RESET}")
+    
+    time.sleep(3)
+    print(f"{GREEN}\tThank you for playing our game!{RESET}\n\n")
+    time.sleep(4)
+    sys.exit()
+
+
+    
+
+
+
+
+banner()
+menu()
+while True:
+    select = input("Select: ").strip()
+
+    if select in ("1", "2", "3"):
+        break  
+    
+    print(f"{RED}Invalid Input. Try again.{RESET}")
+
+if select == "1":
+    game_start()
+    outro()
+elif select == "2":
+    instructions()
+    input()
+    game_start()
+    outro()
+else:
+    print(f"\n{RED}Exiting game... Goodbye!{RESET}")
+    sys.exit()
+    
+     
+       
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
