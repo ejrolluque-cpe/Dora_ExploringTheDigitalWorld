@@ -138,17 +138,21 @@ def show_profile(player):
     print(f"  Backpack   : {backpack}")
     print(f"{MAGENTA}===================================={RESET}\n")
 
-
-
 def menu():
-
-    print("----------------------------------------------------------------------------------")
+    """Display the main menu, validate the player's choice, and return it."""
+    print("-" * 82)
     print("\t=== Menu ===")
-    print("----------------------------------------------------------------------------------")
+    print("-" * 82)
     print("\t1. Start Game")
     print("\t2. Instructions")
     print("\t3. Exit")
-    print("----------------------------------------------------------------------------------\n")
+    print("-" * 82 + "\n")
+
+    while True:
+        select = input("Select: ").strip()
+        if select in ("1", "2", "3"):
+            return select                                  
+        print(f"{RED}Invalid Input. Try again.{RESET}")
 
 def game_start_banner():
 
