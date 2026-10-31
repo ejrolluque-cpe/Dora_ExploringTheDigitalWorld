@@ -42,6 +42,16 @@ def check_exit():
     if user_input.strip().lower() in ['q', 'quit']:
         print(f"\n{RED}Exiting game... Goodbye!{RESET}")
         sys.exit() 
+
+def ask_yes_no(prompt):
+    """Keep asking until the player types yes or no. Returns True for yes."""
+    while True:
+        answer = input(prompt).strip().lower()
+        if answer in ("y", "yes"):
+            return True
+        if answer in ("n", "no"):
+            return False
+        print(f"{RED}Invalid input. Please type y or n.{RESET}")
  
 def banner():
 
