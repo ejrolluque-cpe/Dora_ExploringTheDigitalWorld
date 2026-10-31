@@ -15,7 +15,8 @@ BRIGHT_YELLOW = "\033[0;93m"
 import sys
 import time 
 import msvcrt
-def intrto():
+
+def intro():
     """Print the backstory line by line in green for a dramatic effect."""
     story = [
         "Dora loved her gadget more than anything.",
@@ -491,23 +492,42 @@ def instructions():
     print(f"\n{GREEN}Press Enter to start the game.{RESET}")
 
 def outro():
-    time.sleep(3)
-    print(f"{GREEN}\n\n\tCongratulations! You helped Dora to get out of the Digital World. {RESET}\n\n")
-    time.sleep(2)
-    print(f"{GREEN}\tToday, gadgets are everywhere. {RESET}")
-    time.sleep(2)
-    print(f"{GREEN}\tEverything feels so easy to access{RESET}")
-    time.sleep(2)
-    print(f"{GREEN}\twith a click, tap and scroll. {RESET}")
-    time.sleep(2)
-    print(f"{GREEN}\tNothing seems imposible, when you are connected to the internet. {RESET}")
-    time.sleep(2)
-    print(f"{GREEN}\tBut sometimes, the best way to connect, is to disconnect.{RESET}")
-    
-    time.sleep(3)
-    print(f"{GREEN}\tThank you for playing our game!{RESET}\n\n")
-    time.sleep(4)
+    """Print the ending in green, line by line, then close the game."""
+    story = [
+        "Congratulations! You helped Dora get out of the Digital World.",
+        "Today, gadgets are everywhere.",
+        "Everything feels so easy to access",
+        "with a click, tap and scroll.",
+        "Nothing seems impossible when you are connected to the internet.",
+        "But sometimes, the best way to connect is to disconnect.",
+    ]
+
+    time.sleep(3)                         
+    print("\n")
+    for line in story:
+        print(f"{GREEN}\t{line}{RESET}")  
+        time.sleep(2)                     
+
+    time.sleep(1)                        
+    print(f"\n{GREEN}\tThank you for playing our game!{RESET}\n")
+    time.sleep(4)                         
     sys.exit()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
