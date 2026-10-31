@@ -15,6 +15,26 @@ BRIGHT_YELLOW = "\033[0;93m"
 import sys
 import time 
 import msvcrt
+def intrto():
+    """Print the backstory line by line in green for a dramatic effect."""
+    story = [
+        "Dora loved her gadget more than anything.",
+        "At first, it was just a few minutes of games after school.",
+        "Then it became hours... then every single night.",
+        "She skipped meals, ignored her family, and stopped answering her friends.",
+        "One night, the screen flashed with a blinding light...",
+        "When the light faded, Dora was no longer holding the gadget.",
+        "She was inside it.",
+        "Now she is trapped in the digital world, where everything is made of code.",
+        "Her only hope is someone who can guide her through it... YOU.",
+        "Help Dora find her way home before she is lost forever.",
+    ]
+
+    print()
+    for line in story:
+        print(f"{GREEN}\t{line}{RESET}")   
+        time.sleep(2)                     
+    print()
 
 def check_exit():
     user_input = input("Would you like to proceed to the next level? (If yes press enter, otherwise enter q/quit): ")
