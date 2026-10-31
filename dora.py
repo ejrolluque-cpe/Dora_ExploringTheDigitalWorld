@@ -175,7 +175,7 @@ def game_start():
 
     #level  1: the binary forest
 
-
+def level_1():
     print(f"{YELLOW}Dora:{RESET} We are about to enter the Binary Forest...")
     input()
     print(f"{CYAN}Map:{RESET} The Binary Forest is a place where everything is made up of 0s and 1s.")
@@ -247,6 +247,7 @@ def game_start():
 
     # Level 2: The FYP River
 
+def level_2():
     print(f"\n{CYAN}Map:{RESET} Your journey has come to the next level.")
     input()
     print(f"{CYAN}Map:{RESET} You are now on the way to the FYP river.")
@@ -330,6 +331,7 @@ def game_start():
 
     #level 3
 
+def level_3():
     target_presses = 200
     total_duration = 60
     rest_start = 25
@@ -396,6 +398,7 @@ def game_start():
 
     #Level 4 (final level) pag nakarating ka dito, edi ikaw na magaling
     
+def level_4(): 
 
     riddles = [
         {
