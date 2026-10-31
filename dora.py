@@ -217,7 +217,7 @@ def game_start():
 
     print(f"{CYAN}\nMap:{RESET} Great job! That monkey sure loves binary banana.")
     input()
-    print(f"{YELLOW}Dora:{RESET} The monkey monkey is showing us the way!\n")
+    print(f"{YELLOW}Dora:{RESET} The binary monkey is showing us the way!")
     input()
     print(f"{GREEN}\n\tExiting the forest...{RESET}\n")
     time.sleep(1)
@@ -230,12 +230,12 @@ def game_start():
     input()
     print(f"{CYAN}Map:{RESET} You are now on the way to the FYP river.")
     input()
-    print(f"{CYAN}Map:{RESET} In order to cross the river, you must help Dora to defeat the Monster of Distraction.\nOtherwise, it will  drag Dora to the FYP river.\n")
+    print(f"{CYAN}Map:{RESET} In order to cross the river, you must help Dora to defeat the Monster of Distraction.\nOtherwise, it will drag Dora to the FYP river.")
     input()
     print(f"{GREEN}\tThe River...{RESET}\n ")
     time.sleep(1)
 
-    print(f"{CYAN}Map:{RESET} The Monster is approaching Dora, open the backpack\n")
+    print(f"{CYAN}Map:{RESET} The Monster is approaching Dora, open the backpack")
     input()
 
         
@@ -302,7 +302,7 @@ def game_start():
     input()
     print(f"{YELLOW}Dora:{RESET} Let go! Let's cross the bridge.")
     input()
-    print(f"{GREEN}\n\tCrossing the Bridge...{RESET}")
+    print(f"{GREEN}\n\tCrossing the Bridge...{RESET}\n")
     time.sleep(1)
 
     check_exit()
@@ -316,7 +316,7 @@ def game_start():
 
     press_count = 0
 
-    print(f"\t\n\n{GREEN}The RAM Desert...{RESET}\n")
+    print(f"\t\n{GREEN}The RAM Desert...{RESET}")
     time.sleep(1)
     print(f"\n{BLUE}Alladdin:{RESET} Hello Dora!, Hello {name}! You have reached the RAM desert!")
     input()
@@ -324,11 +324,11 @@ def game_start():
     input()
     print(f"{BLUE}Alladdin:{RESET} To Cross the RAM Desert, Dora have to run {target_presses} pixel in {total_duration} seconds.")
     input()
-    print(f"\n{CYAN}Map:{RESET} You're in control, evrytime you press the\"ENTER\" key, Dora run over one pixel.")
+    print(f"\n{CYAN}Map:{RESET} You're in control, everytime you press the \"ENTER\" key, Dora run over one pixel.")
     input()
     print(f"{CYAN}Map:{RESET} The desert is composed of {target_presses} pixels.")
     input()
-    print(f"\n{BLUE}Alladdin:{RESET} Remember that if she failed to reach the end of the desert, she will be deleted forever")
+    print(f"\n{BLUE}Alladdin:{RESET} Remember that if she failed to reach the end of the desert, she will be deleted forever!")
     input()
     print(f"\n{GREEN}Starting in 10 seconds...{RESET}")
     time.sleep(10)
@@ -370,7 +370,7 @@ def game_start():
                 press_count += 1
 
         time.sleep(0.01) 
-
+    print("")
     check_exit()
 
     #Level 4 (final level) pag nakarating ka dito, edi ikaw na magaling
@@ -379,7 +379,6 @@ def game_start():
     riddles = [
         {
             "question": "I am a mirror that reflects no face, yet I show you exactly who you are.\nI can travel across oceans in a single second through a screen,\nbut I feel warmest when we are sitting in the same room. What am I?",
-            # A list of words that will be counted as correct
             "accepted": ["conversation", "friend", "friendship", "deep friendship", "talk", "chat"],
             "clues": [
                 "Clue 1: It involves exchanging thoughts and words.",
@@ -410,17 +409,17 @@ def game_start():
 
     print(f"\n{CYAN}Map:{RESET} Congratulations! Dora have reached the final and the most import level of this journey.")
     input()
-    print(f"\n{CYAN}Map:{RESET} All thanks to you,  {name}")
+    print(f"{CYAN}Map:{RESET} All thanks to you, {name}")
     input()
-    print(f"\n{YELLOW}Dora:{RESET}I can see the Screen Portal")
+    print(f"\n{YELLOW}Dora:{RESET} I can see the Screen Portal!")
     input()
-    print(f"\t\n\n{GREEN}The Screen Portal...{RESET}\n\n")
+    print(f"\t\n{GREEN}The Screen Portal...{RESET}\n")
     time.sleep(1)
-    print(f"\n{MAGENTA}Sreen Portal:{RESET} Not so fast!! ")
+    print(f"{MAGENTA}Sreen Portal:{RESET} Not so fast!! ")
     input()
-    print(f"\n{MAGENTA}Sreen Portal:{RESET} In order to pass through, you have to answer 3 of my riddles.")
+    print(f"{MAGENTA}Sreen Portal:{RESET} In order to pass through, you have to answer 3 of my riddles.")
     input()
-    print(f"\n{CYAN}Map:{RESET} Don't  worry, he will give you 3 chances to answer and a clue for each mistake.") 
+    print(f"{CYAN}Map:{RESET} Don't  worry, he will give you 3 chances to answer and a clue for each mistake.") 
     input()
     time.sleep(1.5)
 
@@ -489,9 +488,6 @@ def outro():
     print(f"{GREEN}\tThank you for playing our game!{RESET}\n\n")
     time.sleep(4)
     sys.exit()
-
-
-    
 
 
 
