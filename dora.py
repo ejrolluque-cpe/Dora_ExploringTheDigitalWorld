@@ -278,7 +278,7 @@ def game_start():
                     monster_strength -= 50
                     print(f"\n{GREEN}The Monster gets weaker! (-50% Monster Strength){RESET}")
                     
-                case "Jar of Nosiness" | "Jar of Curiosity":
+                case "Glass of Nosiness" | "Jar of Curiosity":
                     monster_strength += 25
                     print(f"\n{RED}Oh no! The monster absorbed the energy! (+25% Monster Strength){RESET}")
         
