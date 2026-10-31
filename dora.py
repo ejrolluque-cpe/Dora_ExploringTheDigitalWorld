@@ -128,6 +128,18 @@ def you_win_banner():
     time.sleep(1.2)
     print("")
 
+def show_profile(player):
+    """Display the player's current stats."""
+    backpack = ", ".join(player["backpack"]) or "Empty"
+    print(f"\n{MAGENTA}========== PLAYER PROFILE =========={RESET}")
+    print(f"  Name       : {player['name']}")
+    print(f"  Battery    : {player['battery']}%")
+    print(f"  Connection : {player['connection']}")
+    print(f"  Backpack   : {backpack}")
+    print(f"{MAGENTA}===================================={RESET}\n")
+
+
+
 def menu():
 
     print("----------------------------------------------------------------------------------")
@@ -148,39 +160,31 @@ def game_start_banner():
     print("")
 
 def game_start():
+    """Intro choice, banner, name input, and profile. Returns the player dictionary."""
+    print("-" * 82)
 
-    print("----------------------------------------------------------------------------------")
+    if ask_yes_no(f"{YELLOW}Would you like to see the backstory? (y/n): {RESET}"):
+        intro()
 
     game_start_banner()
-
     time.sleep(.5)
 
-    name = input(f"{YELLOW}Dora:{RESET} What is your name? ").strip().capitalize()
+    while True:
+        name = input(f"{YELLOW}Dora:{RESET} What is your name? ").strip().capitalize()
+        if name:                                  
+            break
+        print(f"{RED}Name cannot be blank. Please type your name.{RESET}")
 
-    print(f"\n{YELLOW}Dora:{RESET} Hello, {name}! Welcome to  the  game!")
-    input()
-    print(f"{YELLOW}Dora:{RESET} But before we start, let's call the Map first...")
-    input()
-    print(f"{YELLOW}Dora:{RESET} He will help us find the way out of the digital world.")
-    input()
-    call_map = input(f"{YELLOW}Dora:{RESET} Say 'Map': ").strip().lower()
+    player = {
+        "name": name,
+        "battery": 100,
+        "connection": 0,
+        "backpack": [],
+    }
 
-    if call_map != "map":
-            while True:
-                    call_map = input(f"{YELLOW}Dora:{RESET} Say 'Map': ").strip().lower()
-                    if call_map == "map":
-                        break
-
-    print(f"\n{CYAN}Map:{RESET} Hello, {name}! I'm the Map. Here is  the way out of the digital world.\n")
-
-    print(f"\t 1. The Binary Forest")
-    print(f"\t 2. The FYP River")
-    print(f"\t 3. The RAM Desert")
-    print(f"\t 4. The Screen Portal\n")
-
-    print(f"{CYAN}Map:{RESET} Each of these places has its own challenge, Dora is counting on you!")
-    input()
-
+    show_profile(player)
+    input(f"{GREEN}Press Enter to continue...{RESET}")
+    return player
 
 
     #level  1: the binary forest
