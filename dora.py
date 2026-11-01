@@ -273,12 +273,20 @@ def ask_choice(prompt, valid):
             return answer
         print(f"{RED}Invalid input. Choose from: {', '.join(valid)}.{RESET}")
 
-def level_1():
+def level_1(player):
+    """Level 1: The Binary Forest. Search the forest, then decode the monkey's favorite fruit."""
+    name = player["name"]                                  
+
     print(f"{YELLOW}Dora:{RESET} We are about to enter the Binary Forest...")
     input()
     print(f"{CYAN}Map:{RESET} The Binary Forest is a place where everything is made up of 0s and 1s.")
     input()
     print(f"{GREEN}\n\tEntering the Binary Forest...{RESET}\n")
+    time.sleep(1)
+
+    search_forest(player)                                   
+
+    print(f"\n{GREEN}\tA rustle in the trees... the Binary Monkey appears!{RESET}\n")
     time.sleep(1)
     print(f"{BRIGHT_YELLOW}Binary Monkey:{RESET} Hi Dora! Hi {name}! \n\tIn order to pass through this forest, you must feed me with my favorite binary fruit.")
     input()
@@ -286,55 +294,74 @@ def level_1():
     input()
     print(f"{CYAN}Map:{RESET} But a binary monkey can only consume a binary fruit")
     input()
-    print(f"{CYAN}Map:{RESET} Use the binary alphabet. But remember that you only have 3 chances to do it right.\n")
+    print(f"{CYAN}Map:{RESET} Use the binary alphabet. But be careful: every wrong answer drains 10% of Dora's battery.\n")
     print(f"{GREEN}Press enter to see the binary alphabet{RESET}")
     input()
-    
+
     print("=" * 43)
-    time.sleep(0.001)
     print(f"{'THE BINARY ALPHABET':^43}")
-    time.sleep(0.001)
     print("=" * 43)
-    time.sleep(0.001)
-    print(f"| Letter |  Binary   || Letter |  Binary   |")
-    time.sleep(0.001)
+    print("| Letter |  Binary   || Letter |  Binary   |")
     print("-" * 43)
-    time.sleep(0.001)
     for i in range(ord('A'), ord('Z') + 1, 2):
         char1 = chr(i)
         bin1 = format(i, '08b')
-        
-       
+
         if i + 1 <= ord('Z'):
             char2 = chr(i + 1)
             bin2 = format(i + 1, '08b')
-            time.sleep(0.001)
             print(f"|   {char1}    | {bin1}  ||   {char2}    | {bin2}  |")
         else:
-            time.sleep(0.001)
             print(f"|   {char1}    | {bin1}  ||          |           |")
-    time.sleep(0.001)
     print("=" * 43)
-    
-    chances = 3
+
     correct_answer = "01000010 01000001 01001110 01000001 01001110 01000001"
 
-    while chances > 0:
-        fruit = input(f"\nWhat is the fruit? ").strip()
-        
-        if fruit == correct_answer:
-            
-            break
-        else:
-            chances -= 1
-            print(f"\n{RED}You have {chances} chance(s) left{RESET}")
-            if chances == 0:
-                you_lose_banner()
-                sys.exit() 
-                
-                   
+    print(f"\n{BRIGHT_YELLOW}Binary Monkey:{RESET} Hehe... this is hard, isn't it? I could just tell you the answer.")
+    input()
+    print(f"{BRIGHT_YELLOW}Binary Monkey:{RESET} It will only cost you 20% of your battery.\n")
+    print("\t1. Decode it myself")
+    print("\t2. Take the shortcut (-20% battery)")
+    choice = ask_choice("\nYour choice: ", ("1", "2"))
 
-    print(f"{CYAN}\nMap:{RESET} Great job! That monkey sure loves binary banana.")
+    if choice == "2":                                      
+        player["battery"] -= 20
+        player["connection"] -= 1                           
+        print(f"\n{BRIGHT_YELLOW}Binary Monkey:{RESET} Psst... it's {correct_answer}. Don't tell anyone!")
+        print(f"{RED}-20 Battery. Battery: {player['battery']}%{RESET}")
+        input()
+        print(f"{CYAN}Map:{RESET} That was quick... but was it worth it?")
+        input()
+
+        if player["battery"] <= 0:                        
+            you_lose_banner()
+            sys.exit()
+    else:                                                
+        player["connection"] += 1                         
+
+        while True:
+            fruit = input("\nWhat is the fruit? ").strip()
+
+            if fruit.replace(" ", "") == correct_answer.replace(" ", ""):
+                break                                      
+
+            if "Shield Leaf" in player["backpack"]:
+                player["backpack"].remove("Shield Leaf")   
+                print(f"\n{GREEN}Wrong, but your Shield Leaf absorbed the damage! Battery: {player['battery']}%{RESET}")
+            else:
+                player["battery"] -= 10
+                print(f"\n{RED}Wrong! -10 Battery. Battery: {player['battery']}%{RESET}")
+
+            if player["battery"] <= 0:                    
+                you_lose_banner()
+                sys.exit()
+
+        print(f"{CYAN}\nMap:{RESET} Great job! That monkey sure loves binary banana.")
+        input()
+
+    player["backpack"].append("Binary Key")               
+
+    print(f"{BRIGHT_YELLOW}Binary Monkey:{RESET} Take this Binary Key. You may need it later.")
     input()
     print(f"{YELLOW}Dora:{RESET} The binary monkey is showing us the way!")
     input()
@@ -343,7 +370,7 @@ def level_1():
 
     check_exit()
 
-    # Level 2: The FYP River
+    
 
 def level_2():
     print(f"\n{CYAN}Map:{RESET} Your journey has come to the next level.")
