@@ -633,7 +633,6 @@ def riddle_challenge(player, riddles, has_chip):
                 print(f"\n{MAGENTA}Screen Portal Troll:{RESET} Wrong! No clues left... -10 Battery. Battery: {player['battery']}%")
             check_battery(player)
 
-
 def troll_fight(player):
     """Boss battle against the Screen Portal Troll. Dora's battery is her health."""
     troll_hp = 100
@@ -681,53 +680,198 @@ def troll_fight(player):
     print(f"\n{MAGENTA}Screen Portal Troll:{RESET} Impossible... you've deleted me!")
     input()
 
+def level_4(player):
+    """Level 4: The Screen Portal. Answer the troll's riddles or fight it, then choose how to leave."""
+    name = player["name"]
+    has_chip = "Wisdom Chip" in player["backpack"]          
+
+    riddles = [
+        {
+            "question": "I am a mirror that reflects no face, yet I show you exactly who you are.\nI can travel across oceans in a split second through a screen,\nbut I feel warmest when we are sitting in the same room. What am I?",
+            "accepted": ["conversation", "friend", "friendship", "deep friendship", "talk", "chat"],
+            "clues": [
+                "Clue 1: It involves exchanging thoughts and words.",
+                "Clue 2: It is something you have with a close companion.",
+                "Clue 3: It begins when one person says 'Hello' and another listens.",
+            ],
+        },
+        {
+            "question": "Divide me, and I grow stronger. Share me, and I cost you nothing\nbut enrich everyone who holds me. If you keep me locked away\nonly for yourself, I wither and disappear. What am I?",
+            "accepted": ["kindness", "affection", "human affection", "love", "compassion"],
+            "clues": [
+                "Clue 1: A simple smile or helping hand can express it.",
+                "Clue 2: It is a warm, caring feeling or action directed toward others.",
+                "Clue 3: It is the opposite of cruelty or selfishness.",
+            ],
+        },
+        {
+            "question": "I am a fabric woven without any cloth, stitched together by late-night talks,\nshared tears, and quiet understanding. I am easily torn by neglect,\nbut when mended carefully, I become stronger than before. What am I?",
+            "accepted": ["relationship", "bond", "trust", "bond of trust", "connection"],
+            "clues": [
+                "Clue 1: It is the invisible link that connects two people together.",
+                "Clue 2: It relies heavily on loyalty and keeping promises.",
+                "Clue 3: It takes time to build, but a single lie can break it.",
+            ],
+        },
+    ]
+
+    print(f"\n{CYAN}Map:{RESET} Congratulations! Dora has reached the final and most important level of this journey.")
+    input()
+    print(f"{CYAN}Map:{RESET} All thanks to you, {name}")
+    input()
+    print(f"\n{YELLOW}Dora:{RESET} I can see the Screen Portal!")
+    input()
+    print(f"\t{GREEN}The Screen Portal...{RESET}\n")
+    time.sleep(1)
+    print(f"{MAGENTA}Screen Portal Troll:{RESET} Not so fast!! ")
+    input()
+    print(f"{MAGENTA}Screen Portal Troll:{RESET} I am the troll who guards this portal. Nobody passes unless I say so.")
+    input()
+    print(f"{MAGENTA}Screen Portal Troll:{RESET} Answer my 3 riddles... or fight me.\n")
+    print("\t1. Answer the riddles (every clue costs 10% battery)")
+    print("\t2. Fight the troll")
+    choice = ask_choice("\nYour choice: ", ("1", "2"))
+
+    if choice == "1":
+        print(f"\n{CYAN}Map:{RESET} A wise choice. But remember, every clue drains 10% of Dora's battery.")
+        input()
+        if has_chip:
+            print(f"{CYAN}Map:{RESET} Your Wisdom Chip is glowing! You will get a free clue before each riddle.")
+            input()
+        riddle_challenge(player, riddles, has_chip)
+    else:
+        player["connection"] -= 1                        
+        print(f"\n{CYAN}Map:{RESET} Brace yourself, {name}!")
+        input()
+        troll_fight(player)
+
+    print(f"\n{MAGENTA}Screen Portal Troll:{RESET} Impressive... the way home is open.")
+    input()
+    print(f"{CYAN}Map:{RESET} This is it, Dora. But look, a shiny button just appeared.\n")
+    print("\t1. Step through the portal and go home")
+    print("\t2. Press the button: \"Play one more game\"")
+    choice = ask_choice("\nYour choice: ", ("1", "2"))
+
+    if choice == "1":
+        player["connection"] += 1
+        print(f"\n{GREEN}Dora takes a deep breath and steps into the light...{RESET}")
+    else:
+        player["connection"] -= 2
+        player["battery"] -= 10
+        print(f"\n{RED}Just one more game... then one more... (-10 Battery){RESET}")
+        print("It takes Dora a long while to remember why she wanted to leave.")
+        check_battery(player)
+    input()
+
+    you_win_banner()
+
 def instructions():
-    print(f"\n{BLUE} Instructions =============================================================================================={RESET}")
-    time.sleep(.1)
-    print("\n\tDora became so addicted to video games to the point that she lost her connection to her family and friends.")
-    time.sleep(.2)
-    print("\tShe is now trapped in the digital world and needs your help to find her way back home.")
-    time.sleep(.3)
-    print("\tYour task is to help Dora solve the problems ahead.")
-    time.sleep(.4)
-    print("\tThe map will show you the way and give you a clue on every challenge.")
-    time.sleep(4)
+    """Explain how to play. The backstory is shown separately by intro()."""
+    sections = [
+        ("YOUR MISSION", [
+            "Guide Dora through 4 levels so she can reach the Screen Portal.",
+            "Every level is a different challenge. Think carefully before you act.",
+        ]),
+        ("CONTROLS", [
+            "Press Enter to continue the conversation.",
+            "Type the number of an option (like 1 or 2) to make a choice.",
+            "Type your answer when a puzzle or riddle asks for one.",
+            "Level 3 is a race. You will have to tap Enter as fast as you can.",
+        ]),
+        ("BATTERY", [
+            "Dora's battery is her health. It starts at 100%.",
+            "Wrong answers, clues, searching, bad choices, and fights drain it.",
+            "If it reaches 0%, Dora shuts down and the game is over.",
+            "Battery Packs found along the way restore some of it.",
+        ]),
+        ("BACKPACK", [
+            "Items you find or earn are kept in your Backpack.",
+            "Some items protect you, and some are not useful at all.",
+            "Crucial items are marked when you find them. They help in later levels.",
+        ]),
+        ("YOUR CHOICES MATTER", [
+            "Some decisions change the story, and Dora's journey has more than one ending.",
+            "Shortcuts are tempting, but they always come with a price.",
+        ]),
+        ("TIPS", [
+            "Play in a wide terminal window so the text lines up.",
+            "Listen to Map. It will guide you through every level.",
+        ]),
+    ]
+
+    print(f"\n{BLUE}{'=' * 82}{RESET}")
+    print(f"{BLUE}{'HOW TO PLAY':^82}{RESET}")
+    print(f"{BLUE}{'=' * 82}{RESET}")
+
+    for title, lines in sections:                  
+        print(f"\n{YELLOW}{title}{RESET}")
+        for line in lines:
+            print(f"\t{line}")
+            time.sleep(.2)                        
+        time.sleep(.5)                            
+
     print(f"\n{GREEN}Press Enter to start the game.{RESET}")
 
-def outro():
-    """Print the ending in green, line by line, then close the game."""
-    story = [
+GOOD_ENDING_MIN = 7          
+NEUTRAL_ENDING_MIN = 1       
+
+
+def print_ending(title, lines, hint=""):
+    """Show an ending: its title, then each line in green, then an optional hint."""
+    time.sleep(3)
+    print(f"\n{MAGENTA}{title:^82}{RESET}\n")
+    for line in lines:
+        print(f"{GREEN}\t{line}{RESET}")
+        time.sleep(2)
+
+    time.sleep(1)
+    if hint:                                        
+        print(f"\n{YELLOW}\t{hint}{RESET}")
+    print(f"\n{GREEN}\tThank you for playing our game!{RESET}\n")
+    time.sleep(4)
+
+def good_ending():
+    print_ending("ENDING 1 OF 3: RECONNECTED", [
         "Congratulations! You helped Dora get out of the Digital World.",
         "Today, gadgets are everywhere.",
         "Everything feels so easy to access",
         "with a click, tap and scroll.",
         "Nothing seems impossible when you are connected to the internet.",
         "But sometimes, the best way to connect is to disconnect.",
-    ]
+    ])
 
-    time.sleep(3)                         
-    print("\n")
-    for line in story:
-        print(f"{GREEN}\t{line}{RESET}")  
-        time.sleep(2)                     
+def neutral_ending():
+    print_ending("ENDING 2 OF 3: HALF CONNECTED", [
+        "Dora made it out of the Digital World, thanks to you.",
+        "But part of her is still glancing back at the screen.",
+        "She answers her family now... in between notifications.",
+        "Some doors are easier to leave than to close.",
+    ], "Can you help her disconnect for good? Try again.")
 
-    time.sleep(1)                        
-    print(f"\n{GREEN}\tThank you for playing our game!{RESET}\n")
-    time.sleep(4)                         
-    sys.exit()
+def bad_ending():
+    print_ending("ENDING 3 OF 3: STILL LOGGED IN", [
+        "The light flickered... and went dark.",
+        "Dora's hand slipped away from the portal.",
+        "Inside the gadget, the games kept loading, one after another.",
+        "Outside, her family kept calling her name.",
+    ], "Every ending can be rewritten. Try again.")
 
-
-
-
-
-
-
-
-
-
-
-
-
+def play_ending(player):
+    """Pick the ending from the hidden connection score and play it."""
+    score = player["connection"]
+    if score >= GOOD_ENDING_MIN:
+        good_ending()
+    elif score >= NEUTRAL_ENDING_MIN:
+        neutral_ending()
+    else:
+        bad_ending()
+    
+def run_levels(player):
+    """Play the four levels in order. Each level reads and updates the same player dictionary."""
+    level_1(player)
+    level_2(player)
+    level_3(player)
+    level_4(player)
 
 
 
@@ -736,58 +880,15 @@ def outro():
 
 
 banner()
-menu()
-select = menu
+select = menu()                
+
 if select == "1":
-    game_start()
-    outro()
+    player = game_start()
+    run_levels(player)
+    play_ending(player)
 elif select == "2":
     instructions()
     input()
-    game_start()
-    outro()
-else:
-    print(f"\n{RED}Exiting game... Goodbye!{RESET}")
-    sys.exit()
-    
-     
-       
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    player = game_start()
+    run_levels(player)
+    play_ending(player)
