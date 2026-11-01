@@ -265,6 +265,14 @@ def search_forest(player):
     for item in owned:
         print(f"  * {item} (needed in {CRUCIAL_ITEMS[item]})")
 
+def ask_choice(prompt, valid):
+    """Keep asking until the player types one of the valid options. Returns it."""
+    while True:
+        answer = input(prompt).strip()
+        if answer in valid:
+            return answer
+        print(f"{RED}Invalid input. Choose from: {', '.join(valid)}.{RESET}")
+
 def level_1():
     print(f"{YELLOW}Dora:{RESET} We are about to enter the Binary Forest...")
     input()
