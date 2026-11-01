@@ -15,6 +15,7 @@ BRIGHT_YELLOW = "\033[0;93m"
 import sys
 import time 
 import msvcrt
+import random
 
 def intro():
     """Print the backstory line by line in green for a dramatic effect."""
@@ -191,7 +192,78 @@ def game_start():
     return player
 
 
-    #level  1: the binary forest
+SEARCH_COST = 2                     
+
+CRUCIAL_ITEMS = {                    
+    "Focus Lens": "Level 2 - The FYP River",
+    "Turbo Sneakers": "Level 3 - The RAM Desert",
+    "Wisdom Chip": "Level 4 - The Screen Portal",
+}
+
+JUNK_ITEMS = ["Dead Pixel", "Rusty Coin", "Tangled Cable", "Cracked Screen Shard"]
+
+EMPTY_MESSAGES = [
+    "You dig through the leaves, but find only drifting 0s and 1s.",
+    "You find a rock. It is just a rock.",
+    "A glitchy bush rustles, but nothing is inside.",
+]
+
+
+def search_forest(player):
+    """Optional: the player may search the forest as many times as they like."""
+    print(f"{CYAN}Map:{RESET} Some items in this forest are CRUCIAL for the levels ahead. Each search costs {SEARCH_COST}% battery.")
+
+    if not ask_yes_no(f"\n{YELLOW}Would you like to search the forest? (y/n): {RESET}"):
+        print(f"\n{WHITE}You skip the search and head deeper into the forest.{RESET}")
+        return                                            
+
+    while True:
+        if player["battery"] <= SEARCH_COST:               
+            print(f"\n{RED}Your battery is too low to keep searching!{RESET}")
+            break
+
+        player["battery"] -= SEARCH_COST
+        print(f"\n{WHITE}Searching... Battery: {player['battery']}%{RESET}")
+        time.sleep(1)
+        roll = random.randint(1, 100)                      
+
+        if roll <= 15:                                     
+            missing = []
+            for item in CRUCIAL_ITEMS:                     
+                if item not in player["backpack"]:
+                    missing.append(item)
+            if missing:
+                found = random.choice(missing)
+                player["backpack"].append(found)
+                print(f"{BRIGHT_YELLOW}CRUCIAL ITEM FOUND: {found}!{RESET}")
+                print(f"{BRIGHT_YELLOW}Keep it safe. You will need it in {CRUCIAL_ITEMS[found]}.{RESET}")
+            else:
+                print(f"{WHITE}You already have every crucial item. This spot is empty.{RESET}")
+        elif roll <= 30:                                   
+            player["battery"] = min(100, player["battery"] + 15)
+            print(f"{GREEN}You found a Battery Pack! +15 Battery. Battery: {player['battery']}%{RESET}")
+        elif roll <= 45:                                    
+            player["backpack"].append("Shield Leaf")
+            print(f"{GREEN}You found a Shield Leaf! It will block the damage from one wrong answer.{RESET}")
+        elif roll <= 65:                                    
+            junk = random.choice(JUNK_ITEMS)
+            player["backpack"].append(junk)
+            print(f"{WHITE}You picked up: {junk}. It doesn't seem useful.{RESET}")
+        else:                                              
+            print(f"{WHITE}{random.choice(EMPTY_MESSAGES)}{RESET}")
+
+        if not ask_yes_no(f"\n{YELLOW}Search again? (y/n): {RESET}"):
+            break
+
+    owned = []
+    for item in CRUCIAL_ITEMS:
+        if item in player["backpack"]:
+            owned.append(item)
+
+    print(f"\n{MAGENTA}--- Search finished ---{RESET}")
+    print(f"Crucial items found: {len(owned)} of {len(CRUCIAL_ITEMS)}")
+    for item in owned:
+        print(f"  * {item} (needed in {CRUCIAL_ITEMS[item]})")
 
 def level_1():
     print(f"{YELLOW}Dora:{RESET} We are about to enter the Binary Forest...")
@@ -555,14 +627,7 @@ def outro():
 
 banner()
 menu()
-while True:
-    select = input("Select: ").strip()
-
-    if select in ("1", "2", "3"):
-        break  
-    
-    print(f"{RED}Invalid Input. Try again.{RESET}")
-
+select = menu
 if select == "1":
     game_start()
     outro()
