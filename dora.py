@@ -375,89 +375,127 @@ def check_battery(player):
     if player["battery"] <= 0:
         you_lose_banner()
         sys.exit()
-        
-def level_2():
+
+def level_2(player):
+    """Level 2: The FYP River. Resist distractions, then defeat the Monster of Distraction."""
+    name = player["name"]
+
     print(f"\n{CYAN}Map:{RESET} Your journey has come to the next level.")
     input()
     print(f"{CYAN}Map:{RESET} You are now on the way to the FYP river.")
     input()
     print(f"{CYAN}Map:{RESET} In order to cross the river, you must help Dora to defeat the Monster of Distraction.\nOtherwise, it will drag Dora to the FYP river.")
     input()
-    print(f"{GREEN}\tThe River...{RESET}\n ")
+    print(f"{GREEN}\tThe River...{RESET}\n")
     time.sleep(1)
 
+    print(f"{CYAN}Map:{RESET} Careful... a glowing notification is floating toward Dora.\n")
+    print("\t1. Ignore it and keep walking")
+    print("\t2. Peek at it, just for a second")
+    print("\t3. Open it and scroll")
+    choice = ask_choice("\nYour choice: ", ("1", "2", "3"))
+
+    if choice == "1":
+        player["connection"] += 1
+        print(f"\n{GREEN}You resist. Dora feels a little more like herself.{RESET}")
+    elif choice == "2":
+        player["battery"] -= 5
+        print(f"\n{YELLOW}Just a second... turned into a minute. (-5 Battery){RESET}")
+    else:
+        player["connection"] -= 1
+        player["battery"] -= 10
+        print(f"\n{RED}You scroll... and scroll... (-10 Battery){RESET}")
+    check_battery(player)
+    input()
+
+    print(f"{BRIGHT_YELLOW}Stranded Avatar:{RESET} Help... my game froze and I can't log out!\n")
+    print("\t1. Stop and help the avatar (-10% battery)")
+    print("\t2. Walk past, the river is waiting")
+    choice = ask_choice("\nYour choice: ", ("1", "2"))
+
+    if choice == "1":
+        player["connection"] += 2
+        player["battery"] -= 10
+        print(f"\n{GREEN}You reboot the avatar's game. (-10 Battery){RESET}")
+        print(f"{BRIGHT_YELLOW}Stranded Avatar:{RESET} Thank you! A real friend is worth more than any high score.")
+    else:
+        print(f"\n{WHITE}You tell yourself you are too busy. The avatar's voice fades behind you...{RESET}")
+    check_battery(player)
+    input()
+
+    # --- The fight ---
     print(f"{CYAN}Map:{RESET} The Monster is approaching Dora, open the backpack")
     input()
 
-        
-    backpack = ["Bottle of Awareness",  "Glass of Nosiness", "Jar of Curiosity", "Potion of Focus"]
+    fight_items = ["Bottle of Awareness", "Glass of Nosiness", "Jar of Curiosity", "Potion of Focus"]
+    helpful_items = ("Bottle of Awareness", "Potion of Focus")
+    has_lens = "Focus Lens" in player["backpack"]          
+
     open_backpack = input(f"{YELLOW}Dora:{RESET} Say 'Backpack': ").strip().lower()
-        
     if open_backpack != "backpack":
         while True:
             open_backpack = input(f"{YELLOW}Dora:{RESET} Say 'Backpack': ").strip().lower()
             if open_backpack == "backpack":
                 break
-        
 
     print(f"\n{MAGENTA}Backpack:{RESET} Hi {name}! Choose the item that you think will help the monster")
-   
-    
+    if has_lens:
+        print(f"{CYAN}Map:{RESET} Your Focus Lens glows... you can see what each item really does!")
 
-    monster_strength = 100  
+    monster_strength = 100
 
     while True:
-        print(f"\nMonster Strength: {monster_strength}%")
+        print(f"\nMonster Strength: {monster_strength}%   |   Battery: {player['battery']}%")
         print(f"\n{MAGENTA}========== Available Items =========={RESET}")
-        for i, item in enumerate(backpack, start=1):
-            print(f"{i}. {item}")
+        for i, item in enumerate(fight_items, start=1):
+            if has_lens and item in helpful_items:
+                print(f"{i}. {item}  {GREEN}[weakens the monster]{RESET}")
+            elif has_lens:
+                print(f"{i}. {item}  {RED}[feeds the monster]{RESET}")
+            else:
+                print(f"{i}. {item}")
         print(f"{MAGENTA}====================================={RESET}")
-            
+
         item_num = input("\nItem NO. to use: ").strip()
-        
-       
-        if not item_num.isdigit() or not (1 <= int(item_num) <= len(backpack)):
+
+        if not item_num.isdigit() or not (1 <= int(item_num) <= len(fight_items)):
             print("\nInvalid choice! Choose a valid item number.")
             continue
-            
-       
-        chosen_item = backpack.pop(int(item_num) - 1)
+
+        chosen_item = fight_items.pop(int(item_num) - 1)
         print(f"\nYou used: {chosen_item}")
-        
+
         match chosen_item:
-                case "Bottle of Awareness" | "Potion of Focus":
-                    monster_strength -= 50
-                    print(f"\n{GREEN}The Monster gets weaker! (-50% Monster Strength){RESET}")
-                    
-                case "Glass of Nosiness" | "Jar of Curiosity":
-                    monster_strength += 25
-                    print(f"\n{RED}Oh no! The monster absorbed the energy! (+25% Monster Strength){RESET}")
-        
-            
+            case "Bottle of Awareness" | "Potion of Focus":
+                monster_strength -= 50
+                print(f"\n{GREEN}The Monster gets weaker! (-50% Monster Strength){RESET}")
+
+            case "Glass of Nosiness" | "Jar of Curiosity":
+                monster_strength += 25
+                player["battery"] -= 10
+                print(f"\n{RED}Oh no! The monster absorbed the energy! (+25% Monster Strength, -10 Battery){RESET}")
+
+        check_battery(player)
+
         if monster_strength <= 0:
             break
-                
-        elif monster_strength >= 150: 
+        elif monster_strength >= 150:
             you_lose_banner()
             sys.exit()
-                
-        elif len(backpack) == 0:
+        elif len(fight_items) == 0:
             you_lose_banner()
             sys.exit()
-                
         else:
             print("The fight continues, choose carefully...")
-        
 
     print(f"{CYAN}\nMap:{RESET} Great job! You helped Dora defeat the monster.")
     input()
-    print(f"{YELLOW}Dora:{RESET} Let go! Let's cross the bridge.")
+    print(f"{YELLOW}Dora:{RESET} Let's go! Let's cross the bridge.")
     input()
     print(f"{GREEN}\n\tCrossing the Bridge...{RESET}\n")
     time.sleep(1)
 
     check_exit()
-
     #level 3
 
 def level_3():
