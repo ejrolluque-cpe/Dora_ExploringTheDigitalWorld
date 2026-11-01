@@ -368,10 +368,14 @@ def level_1(player):
     print(f"{GREEN}\n\tExiting the forest...{RESET}\n")
     time.sleep(1)
 
-    check_exit()
+    check_exit()   
 
-    
-
+def check_battery(player):
+    """End the game if Dora's battery has run out."""
+    if player["battery"] <= 0:
+        you_lose_banner()
+        sys.exit()
+        
 def level_2():
     print(f"\n{CYAN}Map:{RESET} Your journey has come to the next level.")
     input()
