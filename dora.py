@@ -39,6 +39,7 @@ def intro():
     print()
 
 def check_exit():
+    """Check if the player wants to exit the game."""
     user_input = input("Would you like to proceed to the next level? (If yes press enter, otherwise enter q/quit): ")
     if user_input.strip().lower() in ['q', 'quit']:
         print(f"\n{RED}Exiting game... Goodbye!{RESET}")
@@ -74,7 +75,7 @@ def banner():
     print("└─╴╵ ╵╵  └─╴└─┘╵└╴╵╵ ╵└─┘    ╵ ╵ ╵└─╴   ╶┴┘╵└─┘╵ ╵ ╵ ╵└─╴      └┴┘└─┘╵└╴└─╴╶┴┘\n")
 
 def you_lose_banner():
-    
+        """Display a dramatic banner when the player loses."""
         time.sleep(0.1)
         print("\033[0;37m                                               \033[0;97m▄\033[0;37m                                              \033[0m")
         time.sleep(0.2)
@@ -103,7 +104,7 @@ def you_lose_banner():
         print("")
 
 def you_win_banner():
-
+    """Display a celebratory banner when the player wins."""
     time.sleep(0.1)
     print("\033[0;97m \033[0;93m▄▄\033[0;97m▄▄▄\033[0;94m   \033[0;97m▄\033[0;37m▄▄\033[0;90m▄▄\033[0;37m \033[0;97m    \033[0;37m▄\033[0;97m▄▄▄\033[0;37m▄▄\033[0;90m▄\033[0;37m    \033[0;97m \033[0;93m▄▄\033[0;97m▄▄▄\033[0;94m   \033[0;97m▄\033[0;37m▄▄\033[0;90m▄▄\033[0;37m      \033[0;97m \033[0;93m▄▄\033[0;97m▄▄▄\033[0;94m  \033[0;97m   \033[0;94m \033[0;97m▄\033[0;37m▄▄\033[0;90m▄▄\033[0;37m \033[0;97m \033[0;93m▄\033[0;97m▄▄\033[0;37m▄\033[0;90m▄\033[0;37m \033[0;97m \033[0;93m▄▄\033[0;34m   \033[0;94m   \033[0;97m▄\033[0;37m▄▄\033[0;90m▄▄\033[0m")
     time.sleep(0.2)
@@ -128,6 +129,11 @@ def you_win_banner():
     print("\033[0;97m \033[0;34m▀▀▀▀▀▀▀▀▀▀\033[0;37m    \033[0;97m \033[0;94m \033[0;97m  \033[0;34m▀▀▀▀▀▀▀\033[0;37m    \033[0;97m \033[0;34m ▀▀▀▀▀▀▀▀▀▀▀\033[0;37m       \033[0;97m   \033[0;34m▀▀▀▀\033[0;94m \033[0;97m  \033[0;34m▀▀\033[0;37m      \033[0;97m \033[0;37m▀\033[0;34m▀▀▀\033[0;37m  \033[0;97m \033[0;34m▀▀▀▀▀\033[0;97m   \033[0;34m  ▀▀\033[0;37m \033[0m")
     time.sleep(1.2)
     print("")
+
+def flush_input():
+    """Throw away any keys waiting in the keyboard buffer."""
+    while msvcrt.kbhit():          
+        msvcrt.getch()           
 
 def show_profile(player):
     """Display the player's current stats."""
@@ -156,7 +162,7 @@ def menu():
         print(f"{RED}Invalid Input. Try again.{RESET}")
 
 def game_start_banner():
-
+    """Display a banner when the game starts."""
     print("\033[0;94m▄▄▄▄▄\033[0;37m \033[0;94m▄▄▄▄\033[0;37m \033[0;94m▄▄▄▄▄▄\033[0;37m \033[0;94m▄▄▄▄\033[0;37m      \033[0;34m \033[0;94m▄▄▄\033[0;37m \033[0;94m▄▄▄▄\033[0;37m \033[0;94m▄▄▄▄\033[0;37m \033[0;94m▄▄▄▄\033[0;37m \033[0;94m▄▄▄▄\033[0m")
     print("\033[0;94m██\033[0;34m   \033[0;37m \033[0;94m██\033[0;34m \033[0;94m█\033[0;37m \033[0;94m██\033[0;34m \033[0;94m█\033[0;34m \033[0;94m█\033[0;37m \033[0;94m██\033[0;34m \033[0;94m▀\033[0;37m      \033[0;94m██▀\033[0;34m \033[0;37m \033[0;34m \033[0;94m██\033[0;34m \033[0;37m \033[0;94m██\033[0;34m \033[0;94m█\033[0;37m \033[0;94m██\033[0;34m \033[0;94m█\033[0;37m \033[0;34m \033[0;94m██\033[0;34m \033[0m")
     print("\033[0;94m██\033[0;34m \033[0;94m▄▄\033[0;37m \033[0;94m██▄█\033[0;37m \033[0;94m██\033[0;34m \033[0;94m█\033[0;34m \033[0;94m█\033[0;37m \033[0;94m██▀\033[0;34m \033[0;37m      \033[0;94m▀██▄\033[0;37m \033[0;34m \033[0;94m██\033[0;34m \033[0;37m \033[0;94m██▄█\033[0;37m \033[0;94m██▄▀\033[0;37m \033[0;34m \033[0;94m██\033[0;34m \033[0m")
@@ -496,36 +502,64 @@ def level_2(player):
     time.sleep(1)
 
     check_exit()
-    #level 3
+   
+def level_3(player):
+    """Level 3: The RAM Desert. Tap Enter fast enough to cross before time runs out."""
+    name = player["name"]
 
-def level_3():
     target_presses = 200
     total_duration = 60
     rest_start = 25
     rest_duration = 10
-
     press_count = 0
+    clear_line = "\033[K"                                  
 
-    print(f"\t\n{GREEN}The RAM Desert...{RESET}")
+    print(f"\n{GREEN}\tThe RAM Desert...{RESET}\n")
     time.sleep(1)
-    print(f"\n{BLUE}Alladdin:{RESET} Hello Dora!, Hello {name}! You have reached the RAM desert!")
+    print(f"{BLUE}Aladdin:{RESET} Hello Dora! Hello {name}! You have reached the RAM Desert!")
     input()
-    print(f"{BLUE}Alladdin:{RESET} Here, everything is deleted every {RED}60{RESET} seconds.")
+    print(f"{BLUE}Aladdin:{RESET} Here, everything is deleted every {RED}{total_duration}{RESET} seconds.")
     input()
-    print(f"{BLUE}Alladdin:{RESET} To Cross the RAM Desert, Dora have to run {target_presses} pixel in {total_duration} seconds.")
+
+    if "Turbo Sneakers" in player["backpack"]:             
+        target_presses = 150
+        print(f"{BLUE}Aladdin:{RESET} Whoa, are those Turbo Sneakers? The desert is shorter for you!")
+        input()
+
+    print(f"{BLUE}Aladdin:{RESET} To cross the RAM Desert, Dora has to run {target_presses} pixels in {total_duration} seconds.")
     input()
-    print(f"\n{CYAN}Map:{RESET} You're in control, everytime you press the \"ENTER\" key, Dora run over one pixel.")
+    print(f"\n{CYAN}Map:{RESET} You're in control. Every time you press the \"ENTER\" key, Dora runs over one pixel.")
     input()
     print(f"{CYAN}Map:{RESET} The desert is composed of {target_presses} pixels.")
     input()
-    print(f"\n{BLUE}Alladdin:{RESET} Remember that if she failed to reach the end of the desert, she will be deleted forever!")
+    print(f"\n{BLUE}Aladdin:{RESET} Remember, if she fails to reach the end of the desert, she will be deleted forever!")
     input()
+
+    # --- Decision 4: the speed hack ---
+    print(f"{BLUE}Aladdin:{RESET} Psst... I can run a speed hack for you. Dora gets a head start.\n")
+    print("\t1. No thanks, I'll run it myself")
+    print("\t2. Use the speed hack (+50 pixel head start, -15% battery)")
+    choice = ask_choice("\nYour choice: ", ("1", "2"))
+
+    if choice == "2":
+        press_count = 50
+        player["battery"] -= 15
+        player["connection"] -= 1                         
+        print(f"\n{RED}Hack installed. -15 Battery. Battery: {player['battery']}%{RESET}")
+        check_battery(player)
+        input()
+    else:
+        player["connection"] += 1                          
+        print(f"\n{GREEN}You turn it down. Aladdin shrugs: 'Suit yourself!'{RESET}")
+        input()
+
     print(f"\n{GREEN}Starting in 10 seconds...{RESET}")
     time.sleep(10)
-
+    flush_input()                                         
     print(f"{GREEN}\nGO!\n{RESET}")
     print("\nTap \"Enter\"!\n")
     start_time = time.time()
+
     while True:
         elapsed = time.time() - start_time
 
@@ -542,111 +576,110 @@ def level_3():
 
         if is_resting:
             remaining_rest = int((rest_start + rest_duration) - elapsed)
-            print(f"\r{RED}Dora is catching her breath... Time left: {remaining_rest}s | Pixels: {press_count}/{target_presses}{RESET} ", end="", flush=True)
-            
-            
-            while msvcrt.kbhit():
-                msvcrt.getch()
-                
+            print(f"\r{RED}Dora is catching her breath... Time left: {remaining_rest}s | Pixels: {press_count}/{target_presses}{RESET}{clear_line}", end="", flush=True)
+            flush_input()                                  
             time.sleep(0.05)
-            continue 
+            continue
 
         remaining_time = int(total_duration - elapsed)
-        print(f"\rTime left: {remaining_time}s | Pixels: {press_count}/{target_presses}", end="", flush=True)
+        print(f"\rTime left: {remaining_time}s | Pixels: {press_count}/{target_presses}{clear_line}", end="", flush=True)
 
         if msvcrt.kbhit():
             key = msvcrt.getch()
-            if key in (b'\r', b'\n'): 
+            if key in (b'\r', b'\n'):
                 press_count += 1
 
-        time.sleep(0.01) 
+        time.sleep(0.01)
+
+    time.sleep(0.5)                                         
+    flush_input()                                         
     print("")
     check_exit()
 
     #Level 4 (final level) pag nakarating ka dito, edi ikaw na magaling
     
-def level_4(): 
-
-    riddles = [
-        {
-            "question": "I am a mirror that reflects no face, yet I show you exactly who you are.\nI can travel across oceans in a single second through a screen,\nbut I feel warmest when we are sitting in the same room. What am I?",
-            "accepted": ["conversation", "friend", "friendship", "deep friendship", "talk", "chat"],
-            "clues": [
-                "Clue 1: It involves exchanging thoughts and words.",
-                "Clue 2: It is something you have with a close companion.",
-                "Clue 3: It begins when one person says 'Hello' and another listens."
-            ]
-        },
-        {
-            "question": "Divide me, and I grow stronger. Share me, and I cost you nothing\nbut enrich everyone who holds me. If you keep me locked away\nonly for yourself, I wither and disappear. What am I?",
-            "accepted": ["kindness", "affection", "human affection", "love", "compassion"],
-            "clues": [
-                "Clue 1: A simple smile or helping hand can express it.",
-                "Clue 2: It is a warm, caring feeling or action directed toward others.",
-                "Clue 3: It is the opposite of cruelty or selfishness."
-            ]
-        },
-        {
-            "question": "I am a fabric woven without any cloth, stitched together by late-night talks,\nshared tears, and quiet understanding. I am easily torn by neglect,\nbut when mended carefully, I become stronger than before. What am I?",
-            "accepted": ["relationship", "bond", "trust", "bond of trust", "connection"],
-            "clues": [
-                "Clue 1: It is the invisible link that connects two people together.",
-                "Clue 2: It relies heavily on loyalty and keeping promises.",
-                "Clue 3: It takes time to build, but a single lie can break it."
-            ]
-        }
-    ]
-
-
-    print(f"\n{CYAN}Map:{RESET} Congratulations! Dora have reached the final and the most import level of this journey.")
-    input()
-    print(f"{CYAN}Map:{RESET} All thanks to you, {name}")
-    input()
-    print(f"\n{YELLOW}Dora:{RESET} I can see the Screen Portal!")
-    input()
-    print(f"\t\n{GREEN}The Screen Portal...{RESET}\n")
-    time.sleep(1)
-    print(f"{MAGENTA}Sreen Portal:{RESET} Not so fast!! ")
-    input()
-    print(f"{MAGENTA}Sreen Portal:{RESET} In order to pass through, you have to answer 3 of my riddles.")
-    input()
-    print(f"{CYAN}Map:{RESET} Don't  worry, he will give you 3 chances to answer and a clue for each mistake.") 
-    input()
-    time.sleep(1.5)
-
+def riddle_challenge(player, riddles, has_chip):
+    """Ask every riddle. Each wrong answer shows the next clue and costs 10 battery."""
     for i, r in enumerate(riddles, 1):
         print(f"\nRIDDLE {i}\n")
         print(r["question"])
 
-        chances = 3
-        solved = False
+        clues_shown = 0
+        if has_chip:
+            print(f"\n{CYAN}Wisdom Chip (free):{RESET} {r['clues'][0]}")
+            clues_shown = 1
 
-        while chances > 0:
+        mistakes = 0
+        while True:
             guess = ""
-            # Loop until user provides non-empty input
-            while not guess:
+            while not guess:                               
                 guess = input("\nYour answer: ").strip().lower()
                 if not guess:
                     print("Answer cannot be empty! Please type a response.")
 
             if any(accepted_ans == guess or accepted_ans in guess.split() for accepted_ans in r["accepted"]):
-                print(f"\n{MAGENTA}Screen Portal:{RESET} Brilliant!\n")
-                solved = True
+                print(f"\n{MAGENTA}Screen Portal Troll:{RESET} Brilliant!\n")
+                if mistakes == 0:
+                    player["connection"] += 1              
                 break
+
+            mistakes += 1
+            player["battery"] -= 10                        
+            if clues_shown < len(r["clues"]):
+                print(f"\n{MAGENTA}Screen Portal Troll:{RESET} Wrong! Here is a clue... -10 Battery. Battery: {player['battery']}%")
+                print(f"{MAGENTA}Screen Portal Troll:{RESET} {r['clues'][clues_shown]}")
+                clues_shown += 1
             else:
-                chances -= 1
-                print(f"\n{MAGENTA}Screen Portal:{RESET} Wrong! You have {chances} chance(s) left.")
+                print(f"\n{MAGENTA}Screen Portal Troll:{RESET} Wrong! No clues left... -10 Battery. Battery: {player['battery']}%")
+            check_battery(player)
 
-                if chances > 0:
-                    clue_index = 3 - chances - 1
-                    print(f"\n{MAGENTA}Screen Portal:{RESET} {r['clues'][clue_index]}")
 
-        if not solved:
-            print(f"\n{MAGENTA}Screen Portal:{RESET} Wrong! No one is passing through.")
-            you_lose_banner()
-            sys.exit()
-    else:
-        you_win_banner()
+def troll_fight(player):
+    """Boss battle against the Screen Portal Troll. Dora's battery is her health."""
+    troll_hp = 100
+
+    print(f"\n{MAGENTA}Screen Portal Troll:{RESET} Hah! Let's see what you've got!")
+    input()
+
+    while troll_hp > 0:
+        print(f"\n{MAGENTA}Troll HP: {troll_hp}{RESET}   |   Battery: {player['battery']}%")
+        print("\t1. Attack")
+        options = ["1"]
+        if "Shield Leaf" in player["backpack"]:
+            print("\t2. Raise a Shield Leaf (blocks the troll's next hit)")
+            options.append("2")
+        if "Binary Key" in player["backpack"]:
+            print("\t3. Use the Binary Key (unlocks the troll's weak spot: 50 damage)")
+            options.append("3")
+        move = ask_choice("\nYour move: ", tuple(options))
+
+        shield_up = False
+        if move == "1":
+            damage = random.randint(15, 25)                
+            troll_hp -= damage
+            print(f"\n{GREEN}Dora strikes the troll for {damage} damage!{RESET}")
+        elif move == "2":
+            player["backpack"].remove("Shield Leaf")        
+            shield_up = True
+            print(f"\n{GREEN}Dora raises a Shield Leaf!{RESET}")
+        else:
+            player["backpack"].remove("Binary Key")         
+            troll_hp -= 50
+            print(f"\n{GREEN}The Binary Key clicks into the troll's code! 50 damage!{RESET}")
+
+        if troll_hp <= 0:
+            break                                         
+
+        if shield_up:
+            print(f"{CYAN}The shield absorbs the troll's attack!{RESET}")
+        else:
+            hit = random.randint(5, 12)
+            player["battery"] -= hit
+            print(f"{RED}The troll smashes Dora for {hit} damage! Battery: {player['battery']}%{RESET}")
+            check_battery(player)
+
+    print(f"\n{MAGENTA}Screen Portal Troll:{RESET} Impossible... you've deleted me!")
+    input()
 
 def instructions():
     print(f"\n{BLUE} Instructions =============================================================================================={RESET}")
